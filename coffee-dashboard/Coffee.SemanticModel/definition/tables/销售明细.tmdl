@@ -1,0 +1,67 @@
+/// 销售明细：一行 = 一天 × 一家门店 × 一个产品
+table 销售明细
+
+	/// 销售额合计（元）
+	measure 总销售额 = SUM ( '销售明细'[销售额] )
+		formatString: #,##0
+
+	/// 杯数合计
+	measure 总杯数 = SUM ( '销售明细'[杯数] )
+		formatString: #,##0
+
+	/// 2025 年的销售额
+	measure '2025 销售额' = CALCULATE ( [总销售额], '日期'[年份] = 2025 )
+		formatString: #,##0
+
+	/// 2024 年的销售额
+	measure '2024 销售额' = CALCULATE ( [总销售额], '日期'[年份] = 2024 )
+		formatString: #,##0
+
+	/// 2025 年比 2024 年的增长率
+	measure 同比增长 = DIVIDE ( [2025 销售额] - [2024 销售额], [2024 销售额] )
+		formatString: 0.0%
+
+	/// 杯均价 = 销售额 ÷ 杯数（用合计重新算，不平均每天的杯均价）
+	measure 杯均价 = DIVIDE ( [总销售额], [总杯数] )
+		formatString: #,##0.00
+
+	column 日期
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: 日期
+
+	column 门店ID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: 门店ID
+
+	column 产品ID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: 产品ID
+
+	column 杯数
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		summarizeBy: sum
+		sourceColumn: 杯数
+
+	column 销售额
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		summarizeBy: sum
+		sourceColumn: 销售额
+
+	partition 销售明细 = m
+		mode: import
+		source =
+				let
+				    源 = 读取CSV("销售明细.csv"),
+				    类型 = Table.TransformColumnTypes(源, {{"日期", type date}, {"门店ID", type text}, {"产品ID", type text}, {"杯数", Int64.Type}, {"销售额", Int64.Type}})
+				in
+				    类型

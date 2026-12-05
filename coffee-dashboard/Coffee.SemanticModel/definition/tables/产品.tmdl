@@ -1,0 +1,33 @@
+/// 产品：10 个产品，4 个品类
+table 产品
+
+	column 产品ID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: 产品ID
+
+	column 产品
+		dataType: string
+		summarizeBy: none
+		sourceColumn: 产品
+
+	column 品类
+		dataType: string
+		summarizeBy: none
+		sourceColumn: 品类
+
+	column 单价
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: 单价
+
+	partition 产品 = m
+		mode: import
+		source =
+				let
+				    源 = 读取CSV("产品.csv"),
+				    类型 = Table.TransformColumnTypes(源, {{"产品ID", type text}, {"产品", type text}, {"品类", type text}, {"单价", Int64.Type}})
+				in
+				    类型

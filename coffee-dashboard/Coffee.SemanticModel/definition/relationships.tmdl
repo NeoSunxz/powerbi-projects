@@ -1,0 +1,15 @@
+relationship 销售明细_日期
+	fromColumn: 销售明细.日期
+	toColumn: 日期.Date
+
+relationship 销售明细_门店
+	fromColumn: 销售明细.门店ID
+	toColumn: 门店.门店ID
+
+relationship 销售明细_产品
+	fromColumn: 销售明细.产品ID
+	toColumn: 产品.产品ID
+
+relationship 目标_门店
+	fromColumn: 目标.门店ID
+	toColumn: 门店.门店ID
