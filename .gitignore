@@ -1,0 +1,27 @@
+# Power BI 二进制与本地缓存（应改用 .pbip 文本格式）
+*.pbix
+*.pbit
+
+# 本地设置与缓存
+.pbi/
+*.abf
+*.xmla
+
+# 刷新与日志
+*.log
+*.trc
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 环境变量与凭据
+.env
+.env.*
+*.local.json
+
+# Python / Node（若有配套脚本）
+__pycache__/
+node_modules/
