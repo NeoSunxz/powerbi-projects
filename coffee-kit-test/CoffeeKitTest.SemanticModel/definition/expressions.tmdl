@@ -1,4 +1,4 @@
-﻿/// 示例 CSV 目录；迁移项目后在管理参数中修改。
+/// 示例 CSV 目录；迁移项目后在管理参数中修改。
 expression SourceFolder = "C:/Users/Neo/AI_Project/powerbi-projects/coffee-kit-test/data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 8741929e-d3cb-4ccf-b1b5-d9751a1b8d12
 
