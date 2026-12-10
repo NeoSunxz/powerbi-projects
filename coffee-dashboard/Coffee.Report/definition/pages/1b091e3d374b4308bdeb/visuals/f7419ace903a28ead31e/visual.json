@@ -1,88 +1,55 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "1ab99bedf7466609b13d",
+  "name": "f7419ace903a28ead31e",
   "position": {
-    "x": 16,
+    "x": 1388,
     "y": 640,
     "z": 1000,
     "height": 424,
-    "width": 560,
+    "width": 516,
     "tabOrder": 1000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "paretoChart813ED81E08E042B89F080945475ACCF5",
     "query": {
       "queryState": {
-        "Category": {
+        "category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "门店"
+                      "Entity": "产品"
                     }
                   },
-                  "Property": "门店"
+                  "Property": "产品"
                 }
               },
-              "queryRef": "门店.门店",
-              "nativeQueryRef": "门店"
+              "queryRef": "产品.产品",
+              "nativeQueryRef": "产品"
             }
           ]
         },
-        "Y": {
+        "value": {
           "projections": [
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "目标"
+                      "Entity": "销售明细"
                     }
                   },
-                  "Property": "完成率"
+                  "Property": "2025 销售额"
                 }
               },
-              "queryRef": "目标.完成率",
-              "nativeQueryRef": "完成率"
+              "queryRef": "销售明细.2025 销售额",
+              "nativeQueryRef": "2025 销售额"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "目标"
-                  }
-                },
-                "Property": "完成率"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
-    },
-    "objects": {
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -98,7 +65,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'各门店目标完成率'"
+                  "Value": "'2025 年产品二八分析'"
                 }
               }
             },

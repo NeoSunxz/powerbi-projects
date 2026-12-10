@@ -1,37 +1,37 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "f5bf48aa40cad7891eb7",
+  "name": "c68d88bcabb61488ecce",
   "position": {
-    "x": 1368,
+    "x": 16,
     "y": 640,
     "z": 1000,
     "height": 424,
-    "width": 536,
+    "width": 540,
     "tabOrder": 1000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "bulletChartC2F42D2940444270A9C92188FCA9099A",
     "query": {
       "queryState": {
-        "Category": {
+        "category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "产品"
+                      "Entity": "门店"
                     }
                   },
-                  "Property": "产品"
+                  "Property": "门店"
                 }
               },
-              "queryRef": "产品.产品",
-              "nativeQueryRef": "产品"
+              "queryRef": "门店.门店",
+              "nativeQueryRef": "门店"
             }
           ]
         },
-        "Y": {
+        "actual": {
           "projections": [
             {
               "field": {
@@ -48,25 +48,25 @@
               "nativeQueryRef": "2025 销售额"
             }
           ]
+        },
+        "target": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "目标"
+                    }
+                  },
+                  "Property": "目标总额"
+                }
+              },
+              "queryRef": "目标.目标总额",
+              "nativeQueryRef": "目标总额"
+            }
+          ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "销售明细"
-                  }
-                },
-                "Property": "2025 销售额"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "visualContainerObjects": {
@@ -83,7 +83,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'2025 年各产品销售额'"
+                  "Value": "'各门店 2025 实际 vs 目标'"
                 }
               }
             },

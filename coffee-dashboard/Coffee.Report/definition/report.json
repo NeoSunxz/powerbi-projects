@@ -42,6 +42,39 @@
           "type": "CustomTheme"
         }
       ]
+    },
+    {
+      "name": "bulletChartC2F42D2940444270A9C92188FCA9099A",
+      "type": "CustomVisual",
+      "items": [
+        {
+          "name": "bulletChartC2F42D2940444270A9C92188FCA9099A.pbiviz.json",
+          "path": "bulletChartC2F42D2940444270A9C92188FCA9099A.pbiviz.json",
+          "type": "CustomVisualMetadata"
+        }
+      ]
+    },
+    {
+      "name": "paretoChart813ED81E08E042B89F080945475ACCF5",
+      "type": "CustomVisual",
+      "items": [
+        {
+          "name": "paretoChart813ED81E08E042B89F080945475ACCF5.pbiviz.json",
+          "path": "paretoChart813ED81E08E042B89F080945475ACCF5.pbiviz.json",
+          "type": "CustomVisualMetadata"
+        }
+      ]
+    },
+    {
+      "name": "calendarHeatmap0F02F030DEF64A70A1A5B3A7AEDEC84A",
+      "type": "CustomVisual",
+      "items": [
+        {
+          "name": "calendarHeatmap0F02F030DEF64A70A1A5B3A7AEDEC84A.pbiviz.json",
+          "path": "calendarHeatmap0F02F030DEF64A70A1A5B3A7AEDEC84A.pbiviz.json",
+          "type": "CustomVisualMetadata"
+        }
+      ]
     }
   ],
   "settings": {

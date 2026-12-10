@@ -31,28 +31,32 @@ def visual(key, vtype, pos, roles, title=None, objects=None, sort=None):
 
 shutil.rmtree(PAGE / "visuals", ignore_errors=True)
 G = 16  # 间距
-# 第 1 行：5 个关键数（一张多值卡片）+ 区域、门店两个切片器
-visual("kpi", "cardVisual", (G, G, 1392, 168),
+# 自己的组件（powerbi-kit，私有 .pbiviz 解包在 CustomVisuals/，report.json 里登记）
+BULLET = "bulletChartC2F42D2940444270A9C92188FCA9099A"
+PARETO = "paretoChart813ED81E08E042B89F080945475ACCF5"
+HEATMAP = "calendarHeatmap0F02F030DEF64A70A1A5B3A7AEDEC84A"
+
+# 第 1 行：5 个关键数（一张多值卡片）；区域、门店两个下拉框上下叠成一条窄列，不占整块
+visual("kpi", "cardVisual", (G, G, 1640, 168),
        {"Data": [measure(S, "2025 销售额"), measure(S, "同比增长"), measure(D, "完成率"), measure(S, "2025 杯数"), measure(S, "2025 杯均价")]},
        objects={"value": [{"properties": {"fontSize": lit("40D"), "labelDisplayUnits": lit("1D")}, "selector": {"id": "default"}}],
                 "label": [{"properties": {"fontSize": lit("16D")}, "selector": {"id": "default"}}]})
-for i, (key, col, text) in enumerate([("slicer-region", "区域", "区域"), ("slicer-store", "门店", "门店")]):
-    visual(key, "slicer", (1424 + i * 248, G, 232, 168), {"Values": [column("门店", col)]},
+for i, (key, col) in enumerate([("slicer-region", "区域"), ("slicer-store", "门店")]):
+    visual(key, "slicer", (1672, G + i * 88, 232, 80), {"Values": [column("门店", col)]},
            objects={"data": [{"properties": {"mode": lit("'Dropdown'")}}],
-                    "header": [{"properties": {"show": lit("true"), "text": lit(f"'{text}'")}}]})
-# 第 2 行：今年和去年每月对比 + 各品类每月（看淡旺季）
+                    "header": [{"properties": {"show": lit("true"), "text": lit(f"'{col}'")}}]})
+# 第 2 行：今年和去年每月对比 + 2025 年每天的销售额（日历热力图）
 visual("trend", "lineChart", (G, 200, 936, 424), {"Category": [column("日期", "月份")], "Y": [measure(S, "2025 销售额"), measure(S, "2024 销售额")]},
        title="每月销售额：2025 和 2024")
-# 咖啡占四分之三，普通堆积柱里其他品类只剩一条细边；改成 100% 堆积，看每月的品类占比（茶饮夏天占比升高）
-visual("category-month", "hundredPercentStackedColumnChart", (968, 200, 936, 424), {"Category": [column("日期", "月份")], "Series": [column("产品", "品类")], "Y": [measure(S, "2025 销售额")]},
-       title="2025 年每月品类占比")
-# 第 3 行：门店完成率 + 门店明细表 + 产品排行
-visual("store-rate", "clusteredBarChart", (G, 640, 560, 424), {"Category": [column("门店", "门店")], "Y": [measure(D, "完成率")]},
-       title="各门店目标完成率", sort=measure(D, "完成率"), objects={"labels": [{"properties": {"show": lit("true")}}]})
-visual("store-table", "tableEx", (592, 640, 760, 424),
+visual("heatmap", HEATMAP, (968, 200, 936, 424), {"date": [column("日期", "Date")], "value": [measure(S, "2025 销售额")]},
+       title="2025 年每天的销售额")
+# 第 3 行：门店实际 vs 目标（子弹图）+ 门店明细表 + 产品二八（帕累托图）
+visual("store-bullet", BULLET, (G, 640, 540, 424), {"category": [column("门店", "门店")], "actual": [measure(S, "2025 销售额")], "target": [measure(D, "目标总额")]},
+       title="各门店 2025 实际 vs 目标")
+visual("store-table", "tableEx", (572, 640, 800, 424),
        {"Values": [column("门店", "门店"), column("门店", "区域"), column("门店", "门店类型"), measure(S, "2025 销售额"), measure(D, "目标总额"), measure(D, "完成率"), measure(S, "同比增长")]},
        title="门店明细", sort=measure(S, "2025 销售额"),
-       objects={"grid": [{"properties": {"textSize": lit("15D")}}]})
-visual("product", "clusteredBarChart", (1368, 640, 536, 424), {"Category": [column("产品", "产品")], "Y": [measure(S, "2025 销售额")]},
-       title="2025 年各产品销售额", sort=measure(S, "2025 销售额"))
+       objects={"grid": [{"properties": {"textSize": lit("18D"), "rowPadding": lit("12D")}}]})  # 6 家店撑满表格高度
+visual("product-pareto", PARETO, (1388, 640, 516, 424), {"category": [column("产品", "产品")], "value": [measure(S, "2025 销售额")]},
+       title="2025 年产品二八分析")
 print("ok", len(list((PAGE / "visuals").iterdir())))
