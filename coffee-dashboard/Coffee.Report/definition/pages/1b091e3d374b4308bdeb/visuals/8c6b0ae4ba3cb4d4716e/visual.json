@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "d922f01521180610c5e0",
+  "name": "8c6b0ae4ba3cb4d4716e",
   "position": {
     "x": 968,
     "y": 200,
@@ -10,10 +10,28 @@
     "tabOrder": 1000
   },
   "visual": {
-    "visualType": "calendarHeatmap0F02F030DEF64A70A1A5B3A7AEDEC84A",
+    "visualType": "bumpChart38833653EEAE46F99CD49891ADEC284A",
     "query": {
       "queryState": {
-        "date": {
+        "series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "产品"
+                    }
+                  },
+                  "Property": "产品"
+                }
+              },
+              "queryRef": "产品.产品",
+              "nativeQueryRef": "产品"
+            }
+          ]
+        },
+        "time": {
           "projections": [
             {
               "field": {
@@ -23,11 +41,11 @@
                       "Entity": "日期"
                     }
                   },
-                  "Property": "Date"
+                  "Property": "月份"
                 }
               },
-              "queryRef": "日期.Date",
-              "nativeQueryRef": "Date"
+              "queryRef": "日期.月份",
+              "nativeQueryRef": "月份"
             }
           ]
         },
@@ -65,7 +83,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'2025 年每天的销售额'"
+                  "Value": "'2025 年各产品每月排名'"
                 }
               }
             },

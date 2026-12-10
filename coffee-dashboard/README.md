@@ -16,8 +16,9 @@ Desktop 打开 `Coffee.pbip` → 主页 → 刷新。仓库里不存缓存，第
 
 ## 报表
 - 一页「2025 年经营看板」，画布 1920×1080，主题用 powerbi-kit 的燕麦拿铁（`StaticResources/RegisteredResources/oat-latte-3f9a2c.json`）。
-- 8 个视觉对象：5 个关键数的多值卡片、区域和门店下拉切片器（叠成一列）、每月 2025 vs 2024 折线、门店明细表；另外 3 个用 powerbi-kit 自己的组件：日历热力图（2025 每天销售额）、子弹图（门店实际 vs 目标）、帕累托图（产品二八）。
+- 8 个视觉对象：5 个关键数的多值卡片、区域和门店下拉切片器（叠成一列）、每月 2025 vs 2024 折线、门店明细表；另外 3 个用 powerbi-kit 自己的组件：排名变化图（2025 各产品每月排名）、子弹图（门店实际 vs 目标）、帕累托图（产品二八）。
 - 自定义组件：`.pbiviz` 解包在 `Coffee.Report/CustomVisuals/<GUID>/`，在 report.json 的 resourcePackages 里登记（type CustomVisual）。组件更新后要重新解包。
+- **改了组件或拉了新版本后，要把 Desktop 完全关掉再打开**：自定义组件只在打开文件时加载，点「应用外部更改」不会加载，会报 CustomVisualNotFound（2026-12-10 实测）。
 - 视觉对象由 `tools/build_visuals.py` 生成；在 Desktop 里手动改过的话，以 Desktop 保存的文件为准，别再跑脚本覆盖。
 
 ## 负责人

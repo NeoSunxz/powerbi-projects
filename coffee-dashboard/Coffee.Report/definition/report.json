@@ -66,12 +66,12 @@
       ]
     },
     {
-      "name": "calendarHeatmap0F02F030DEF64A70A1A5B3A7AEDEC84A",
+      "name": "bumpChart38833653EEAE46F99CD49891ADEC284A",
       "type": "CustomVisual",
       "items": [
         {
-          "name": "calendarHeatmap0F02F030DEF64A70A1A5B3A7AEDEC84A.pbiviz.json",
-          "path": "calendarHeatmap0F02F030DEF64A70A1A5B3A7AEDEC84A.pbiviz.json",
+          "name": "bumpChart38833653EEAE46F99CD49891ADEC284A.pbiviz.json",
+          "path": "bumpChart38833653EEAE46F99CD49891ADEC284A.pbiviz.json",
           "type": "CustomVisualMetadata"
         }
       ]

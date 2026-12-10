@@ -34,7 +34,7 @@ G = 16  # 间距
 # 自己的组件（powerbi-kit，私有 .pbiviz 解包在 CustomVisuals/，report.json 里登记）
 BULLET = "bulletChartC2F42D2940444270A9C92188FCA9099A"
 PARETO = "paretoChart813ED81E08E042B89F080945475ACCF5"
-HEATMAP = "calendarHeatmap0F02F030DEF64A70A1A5B3A7AEDEC84A"
+BUMP = "bumpChart38833653EEAE46F99CD49891ADEC284A"
 
 # 第 1 行：5 个关键数（一张多值卡片）；区域、门店两个下拉框上下叠成一条窄列，不占整块
 visual("kpi", "cardVisual", (G, G, 1640, 168),
@@ -45,11 +45,11 @@ for i, (key, col) in enumerate([("slicer-region", "区域"), ("slicer-store", "�
     visual(key, "slicer", (1672, G + i * 88, 232, 80), {"Values": [column("门店", col)]},
            objects={"data": [{"properties": {"mode": lit("'Dropdown'")}}],
                     "header": [{"properties": {"show": lit("true"), "text": lit(f"'{col}'")}}]})
-# 第 2 行：今年和去年每月对比 + 2025 年每天的销售额（日历热力图）
+# 第 2 行：今年和去年每月对比 + 2025 年每月产品排名（排名变化图；用户觉得日历热力图没必要，换掉）
 visual("trend", "lineChart", (G, 200, 936, 424), {"Category": [column("日期", "月份")], "Y": [measure(S, "2025 销售额"), measure(S, "2024 销售额")]},
        title="每月销售额：2025 和 2024")
-visual("heatmap", HEATMAP, (968, 200, 936, 424), {"date": [column("日期", "Date")], "value": [measure(S, "2025 销售额")]},
-       title="2025 年每天的销售额")
+visual("bump", BUMP, (968, 200, 936, 424), {"series": [column("产品", "产品")], "time": [column("日期", "月份")], "value": [measure(S, "2025 销售额")]},
+       title="2025 年各产品每月排名")
 # 第 3 行：门店实际 vs 目标（子弹图）+ 门店明细表 + 产品二八（帕累托图）
 visual("store-bullet", BULLET, (G, 640, 540, 424), {"category": [column("门店", "门店")], "actual": [measure(S, "2025 销售额")], "target": [measure(D, "目标总额")]},
        title="各门店 2025 实际 vs 目标")
