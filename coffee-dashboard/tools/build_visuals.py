@@ -56,7 +56,9 @@ visual("store-bullet", BULLET, (G, 640, 540, 424), {"category": [column("门店"
 visual("store-table", "tableEx", (572, 640, 800, 424),
        {"Values": [column("门店", "门店"), column("门店", "区域"), column("门店", "门店类型"), measure(S, "2025 销售额"), measure(D, "目标总额"), measure(D, "完成率"), measure(S, "同比增长")]},
        title="门店明细", sort=measure(S, "2025 销售额"),
-       objects={"grid": [{"properties": {"textSize": lit("18D"), "rowPadding": lit("12D")}}]})  # 6 家店撑满表格高度
+       objects={"grid": [{"properties": {"textSize": lit("15D"), "rowPadding": lit("6D")}}],  # 用户 Desktop 实测：18 号字 + 12 行距会折行
+                "values": [{"properties": {"wordWrap": lit("false")}}],
+                "columnHeaders": [{"properties": {"wordWrap": lit("false")}}]})
 visual("product-pareto", PARETO, (1388, 640, 516, 424), {"category": [column("产品", "产品")], "value": [measure(S, "2025 销售额")]},
        title="2025 年产品二八分析")
 print("ok", len(list((PAGE / "visuals").iterdir())))
