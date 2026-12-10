@@ -1,0 +1,29 @@
+{
+    "snapshot":  {
+                     "source":  "powerbi-kit/reviews/powerbi-kit/sample-data",
+                     "commit":  "7e1f70d9f1a6bbfc61338b31bcab6618473cfcca",
+                     "note":  "虚构咖啡店样例数据快照；data/ 下的 CSV 应与其逐字节一致"
+                 },
+    "files":  {
+                  "产品.csv":  {
+                                 "sha256":  "7001c91b3e971f7e80e9647e7b67a6baf7de7b889a4501ba819300cace53256c",
+                                 "bytes":  281
+                             },
+                  "产品图片.csv":  {
+                                   "sha256":  "3f8cfcd3ab6b5ea262d5d4b6aa4bfd9416aba15b9ecb519508351a3433ab515e",
+                                   "bytes":  150610
+                               },
+                  "门店.csv":  {
+                                 "sha256":  "a378bea237181256854ef01e7177bb09b726f2ad6127ac4f8120efa528b6a4ec",
+                                 "bytes":  250
+                             },
+                  "目标.csv":  {
+                                 "sha256":  "ef03c9e7a24cf1528eacbce9c183fb0161ef9e334787ff62b9a8369817edf09a",
+                                 "bytes":  131
+                             },
+                  "销售明细.csv":  {
+                                   "sha256":  "434cc98c43f233ec65706201bbf4cd057c109dfeb532f77ef4fb58e12f8073eb",
+                                   "bytes":  988359
+                               }
+              }
+}

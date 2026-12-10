@@ -1,5 +1,10 @@
 {
     "scope": "CSV reconciliation, PBIR schema, offline MCP metadata and package integrity; no M refresh or DAX execution",
+    "schemaRelaxations": [
+        "pbip/pbism/pbir: $schema treated as optional; Power BI Desktop omits it in files it saves, while the published Microsoft schema lists it as required",
+        "report: $schema accepts any 3.x version URI; the vendored schema pins 3.1.0 but Desktop resaves report definitions at newer 3.x versions (currently 3.3.0)",
+        "both relaxations only touch the $schema declaration, all other structural rules stay strict"
+    ],
     "passed": 53,
     "total": 53,
     "checks": [
@@ -246,27 +251,27 @@
         {
             "check": "产品.csv: unchanged source",
             "passed": true,
-            "actual": null
+            "actual": "7001c91b3e971f7e80e9647e7b67a6baf7de7b889a4501ba819300cace53256c"
         },
         {
             "check": "产品图片.csv: unchanged source",
             "passed": true,
-            "actual": null
+            "actual": "3f8cfcd3ab6b5ea262d5d4b6aa4bfd9416aba15b9ecb519508351a3433ab515e"
         },
         {
             "check": "目标.csv: unchanged source",
             "passed": true,
-            "actual": null
+            "actual": "ef03c9e7a24cf1528eacbce9c183fb0161ef9e334787ff62b9a8369817edf09a"
         },
         {
             "check": "销售明细.csv: unchanged source",
             "passed": true,
-            "actual": null
+            "actual": "434cc98c43f233ec65706201bbf4cd057c109dfeb532f77ef4fb58e12f8073eb"
         },
         {
             "check": "门店.csv: unchanged source",
             "passed": true,
-            "actual": null
+            "actual": "a378bea237181256854ef01e7177bb09b726f2ad6127ac4f8120efa528b6a4ec"
         }
     ],
     "baseline": {

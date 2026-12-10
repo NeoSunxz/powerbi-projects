@@ -1,4 +1,4 @@
-﻿# 咖啡店组件测试数据集
+# 咖啡店组件测试数据集
 
 使用 `powerbi-kit` 中的虚构咖啡店样例构建，来源快照为 `7e1f70d9f1a6bbfc61338b31bcab6618473cfcca`。数据覆盖 2024–2025 年，完全用于测试。
 
@@ -7,7 +7,7 @@
 1. 用支持 PBIP/TMDL 的 Power BI Desktop 打开 `CoffeeKitDesign.pbip` 查看设计版报表。`CoffeeKitTest.pbip` 保留原测试报表；两者共用 `CoffeeKitTest.SemanticModel`。按需启用 Power BI 项目预览功能并重启。
 2. 在“转换数据 → 管理参数”检查 `SourceFolder`。默认是 `C:/Users/Neo/AI_Project/powerbi-projects/coffee-kit-test/data`；移动项目后改为实际的 `data` 文件夹绝对路径。
 3. 执行“刷新”。首次访问本地文件时，按 Desktop 提示配置数据源隐私级别。
-4. 在 DAX 查询视图运行工作区根目录 `tests/check_coffee_model.dax`。14 行检查的“通过”列应全部为 True；运行前清除外部筛选。
+4. 在 DAX 查询视图运行本项目 `tests/check_coffee_model.dax`。14 行检查的“通过”列应全部为 True；运行前清除外部筛选。
 
 五个原始 `.pbiviz` 包位于 `components/`，四套主题位于 `themes/`。设计版已嵌入这五个现有组件并绑定字段，没有修改组件源码或重新打包。模型已经刷新时通常无需再次刷新；若打开后没有数据，再执行上述刷新步骤。
 
@@ -22,10 +22,10 @@
 
 设计版另存为独立报表入口，是因为写入原报告定义时遇到权限拒绝。原报表定义保留，模型继续共用。重建脚本为 `design_report.py`，原报表备份路径和组件 SHA-256 记录在 `validation/report-design-manifest.json`。
 
-可从工作区根目录检查报表结构：
+从项目根目录检查报表结构：
 
 ```powershell
-powerbi-report-author validate 'models/coffee-kit-test/CoffeeKitDesign.Report'
+powerbi-report-author validate 'CoffeeKitDesign.Report'
 ```
 
 当前结构验证为 **0 错误、0 警告**，结果见 `validation/report-design-validation.json`。此结果不代表视觉效果或交互验收；真实 Desktop 渲染截图仍待验证。
@@ -56,7 +56,14 @@ powerbi-report-author validate 'models/coffee-kit-test/CoffeeKitDesign.Report'
 
 ## 测试与基线
 
-从工作区根目录运行 `python tests/check_coffee_source.py`，需要 `jsonschema`。结果写入 `validation/source-results.json`；检查 CSV 粒度、空值、关系键、图片内容、价格对账、汇总金额、PBIP/PBIR JSON Schema、MCP 元数据和组件包完整性。
+校验脚本已随项目携带，从项目根目录运行 `python tests/check_coffee_source.py`，只需 `jsonschema`（当前为 4.17.3），其余依赖全部为标准库。结果写入 `validation/source-results.json`；53 项检查覆盖 CSV 粒度、空值、关系键、图片内容、价格对账、汇总金额、PBIP/PBIR JSON Schema、MCP 元数据、组件包完整性和 `data/` 与源快照的一致性。
+
+`data/` 的原始快照没有随项目携带，改为在 `validation/source-hashes.json` 记录快照提交 `7e1f70d…` 与五个 CSV 的 SHA-256，脚本据此校验数据未被改动。
+
+JSON Schema 校验有两处已记录在 `schemaRelaxations` 的放宽，只针对 `$schema` 声明字段，其余结构规则保持严格：
+
+- `.pbip` / `.pbism` / `.pbir` 不写 `$schema`。Power BI Desktop 保存时就是不写，而微软发布的 schema 把它列为必填，故按可选处理。
+- `report.json` 的 `$schema` 只校验 3.x 主版本号。项目内 vendored schema 锁在 3.1.0，Desktop 重存后已升级到 3.3.0。
 
 | 校验项 | 预期 |
 |---|---:|
