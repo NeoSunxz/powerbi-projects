@@ -1,19 +1,37 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "c4ef352f74e502ef5e7b",
+  "name": "4a853bfff0c18a4a3c8c",
   "position": {
-    "x": 16,
-    "y": 440,
+    "x": 968,
+    "y": 200,
     "z": 1000,
-    "height": 264,
-    "width": 624,
+    "height": 424,
+    "width": 936,
     "tabOrder": 1000
   },
   "visual": {
-    "visualType": "donutChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "日期"
+                    }
+                  },
+                  "Property": "月份"
+                }
+              },
+              "queryRef": "日期.月份",
+              "nativeQueryRef": "月份"
+            }
+          ]
+        },
+        "Series": {
           "projections": [
             {
               "field": {
@@ -65,7 +83,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'2025 年各品类销售额占比'"
+                  "Value": "'2025 年各品类每月销售额'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }

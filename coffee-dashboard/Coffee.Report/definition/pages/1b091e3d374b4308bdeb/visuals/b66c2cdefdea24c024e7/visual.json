@@ -1,0 +1,168 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "b66c2cdefdea24c024e7",
+  "position": {
+    "x": 592,
+    "y": 640,
+    "z": 1000,
+    "height": 424,
+    "width": 760,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "门店"
+                    }
+                  },
+                  "Property": "门店"
+                }
+              },
+              "queryRef": "门店.门店",
+              "nativeQueryRef": "门店"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "门店"
+                    }
+                  },
+                  "Property": "区域"
+                }
+              },
+              "queryRef": "门店.区域",
+              "nativeQueryRef": "区域"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "门店"
+                    }
+                  },
+                  "Property": "门店类型"
+                }
+              },
+              "queryRef": "门店.门店类型",
+              "nativeQueryRef": "门店类型"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "销售明细"
+                    }
+                  },
+                  "Property": "2025 销售额"
+                }
+              },
+              "queryRef": "销售明细.2025 销售额",
+              "nativeQueryRef": "2025 销售额"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "目标"
+                    }
+                  },
+                  "Property": "目标总额"
+                }
+              },
+              "queryRef": "目标.目标总额",
+              "nativeQueryRef": "目标总额"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "目标"
+                    }
+                  },
+                  "Property": "完成率"
+                }
+              },
+              "queryRef": "目标.完成率",
+              "nativeQueryRef": "完成率"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "销售明细"
+                    }
+                  },
+                  "Property": "同比增长"
+                }
+              },
+              "queryRef": "销售明细.同比增长",
+              "nativeQueryRef": "同比增长"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "销售明细"
+                  }
+                },
+                "Property": "2025 销售额"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'门店明细'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

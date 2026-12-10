@@ -5,8 +5,8 @@
     "x": 16,
     "y": 16,
     "z": 1000,
-    "height": 120,
-    "width": 1000,
+    "height": 168,
+    "width": 1392,
     "tabOrder": 1000
   },
   "visual": {
@@ -56,6 +56,34 @@
               },
               "queryRef": "目标.完成率",
               "nativeQueryRef": "完成率"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "销售明细"
+                    }
+                  },
+                  "Property": "2025 杯数"
+                }
+              },
+              "queryRef": "销售明细.2025 杯数",
+              "nativeQueryRef": "2025 杯数"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "销售明细"
+                    }
+                  },
+                  "Property": "2025 杯均价"
+                }
+              },
+              "queryRef": "销售明细.2025 杯均价",
+              "nativeQueryRef": "2025 杯均价"
             }
           ]
         }
@@ -68,7 +96,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "40D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -84,7 +119,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "16D"
                 }
               }
             }

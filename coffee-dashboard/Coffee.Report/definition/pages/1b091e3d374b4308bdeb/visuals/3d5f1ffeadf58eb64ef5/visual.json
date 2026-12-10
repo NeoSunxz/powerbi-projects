@@ -3,10 +3,10 @@
   "name": "3d5f1ffeadf58eb64ef5",
   "position": {
     "x": 16,
-    "y": 152,
+    "y": 200,
     "z": 1000,
-    "height": 272,
-    "width": 624,
+    "height": 424,
+    "width": 936,
     "tabOrder": 1000
   },
   "visual": {
@@ -46,6 +46,20 @@
               },
               "queryRef": "销售明细.2025 销售额",
               "nativeQueryRef": "2025 销售额"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "销售明细"
+                    }
+                  },
+                  "Property": "2024 销售额"
+                }
+              },
+              "queryRef": "销售明细.2024 销售额",
+              "nativeQueryRef": "2024 销售额"
             }
           ]
         }
@@ -65,7 +79,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'2025 年每月销售额'"
+                  "Value": "'每月销售额：2025 和 2024'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }

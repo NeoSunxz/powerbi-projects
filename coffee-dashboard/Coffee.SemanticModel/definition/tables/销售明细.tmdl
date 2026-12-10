@@ -17,6 +17,14 @@ table 销售明细
 	measure '2024 销售额' = CALCULATE ( [总销售额], '日期'[年份] = 2024 )
 		formatString: #,##0
 
+	/// 2025 年的杯数
+	measure '2025 杯数' = CALCULATE ( [总杯数], '日期'[年份] = 2025 )
+		formatString: #,##0
+
+	/// 2025 年杯均价 = 2025 销售额 ÷ 2025 杯数
+	measure '2025 杯均价' = DIVIDE ( [2025 销售额], [2025 杯数] )
+		formatString: #,##0.00
+
 	/// 2025 年比 2024 年的增长率
 	measure 同比增长 = DIVIDE ( [2025 销售额] - [2024 销售额], [2024 销售额] )
 		formatString: 0.0%
