@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "c4ef352f74e502ef5e7b",
+  "position": {
+    "x": 16,
+    "y": 440,
+    "z": 1000,
+    "height": 264,
+    "width": 624,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "产品"
+                    }
+                  },
+                  "Property": "品类"
+                }
+              },
+              "queryRef": "产品.品类",
+              "nativeQueryRef": "品类"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "销售明细"
+                    }
+                  },
+                  "Property": "2025 销售额"
+                }
+              },
+              "queryRef": "销售明细.2025 销售额",
+              "nativeQueryRef": "2025 销售额"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2025 年各品类销售额占比'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

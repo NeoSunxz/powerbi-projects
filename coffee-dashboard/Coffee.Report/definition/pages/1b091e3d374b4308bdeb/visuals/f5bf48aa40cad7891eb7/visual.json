@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "f5bf48aa40cad7891eb7",
+  "position": {
+    "x": 656,
+    "y": 440,
+    "z": 1000,
+    "height": 264,
+    "width": 608,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "产品"
+                    }
+                  },
+                  "Property": "产品"
+                }
+              },
+              "queryRef": "产品.产品",
+              "nativeQueryRef": "产品"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "销售明细"
+                    }
+                  },
+                  "Property": "2025 销售额"
+                }
+              },
+              "queryRef": "销售明细.2025 销售额",
+              "nativeQueryRef": "2025 销售额"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2025 年各产品销售额'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
