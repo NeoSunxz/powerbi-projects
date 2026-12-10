@@ -1,0 +1,39 @@
+{
+    "backup": "C:\\Users\\Neo\\AI_Project\\dataset\\output\\backups\\coffee-report-before-design-20261110T101444Z.zip",
+    "componentPackages": {
+        "bullet-chart": {
+            "guid": "bulletChartC2F42D2940444270A9C92188FCA9099A",
+            "sha256": "0ea28b847f965827ce91f07cc5723e98a201b04b59839f674a789542676b645b"
+        },
+        "bump-chart": {
+            "guid": "bumpChart38833653EEAE46F99CD49891ADEC284A",
+            "sha256": "ecd8c7228f19c292153100ac1a1e26b1de077c5b1fafe3fceb17510958922c0e"
+        },
+        "calendar-heatmap": {
+            "guid": "calendarHeatmap0F02F030DEF64A70A1A5B3A7AEDEC84A",
+            "sha256": "b05c8ce512f8a18201b966fdc4ba4d5ae742c86777447dd9af8aa10191299545"
+        },
+        "image-cards": {
+            "guid": "imageCardsE638D425AFF44F59AD31ACEFE82FE819",
+            "sha256": "56bc6d7369fdd7a756b85eb22984f5d3511376b8a4b4c0031ae8f28d52763786"
+        },
+        "pareto-chart": {
+            "guid": "paretoChart813ED81E08E042B89F080945475ACCF5",
+            "sha256": "4048730c48acaa3129c191fc00c8b65eff6417a62926b5647f1d859a63ac87cb"
+        }
+    },
+    "pages": [
+        {
+            "name": "ComponentTest",
+            "displayName": "01 经营概览",
+            "visualCount": 10
+        },
+        {
+            "name": "5f139ca5b521f2b45b76",
+            "displayName": "02 产品表现",
+            "visualCount": 9
+        }
+    ],
+    "modelModified": false,
+    "componentSourceModified": false
+}

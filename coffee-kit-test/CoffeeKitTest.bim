@@ -1,0 +1,483 @@
+﻿{
+  "name": "CoffeeKitTest",
+  "description": "powerbi-kit fictional coffee sample; isolated local Import model",
+  "compatibilityLevel": 1702,
+  "model": {
+    "name": "CoffeeKitTest",
+    "culture": "zh-CN",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
+    "sourceQueryCulture": "zh-CN",
+    "tables": [
+      {
+        "name": "门店",
+        "description": "每行一家虚构咖啡门店；门店ID 唯一。",
+        "lineageTag": "f1779fd1-9794-425e-b94f-1d3ea22eff24",
+        "columns": [
+          {
+            "name": "门店ID",
+            "dataType": "string",
+            "description": "门店关系键",
+            "isHidden": true,
+            "isKey": true,
+            "isNullable": false,
+            "sourceColumn": "门店ID",
+            "lineageTag": "23be1603-b038-448e-9888-2a9fe41f8246",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "门店",
+            "dataType": "string",
+            "description": "用于门店比较与筛选",
+            "sourceColumn": "门店",
+            "lineageTag": "ed181ceb-5995-4e80-8e98-8656cbf02513",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "区域",
+            "dataType": "string",
+            "description": "门店所在业务区域",
+            "sourceColumn": "区域",
+            "lineageTag": "d0c4c76c-e065-4a5e-ab28-1ea2074a601e",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "门店类型",
+            "dataType": "string",
+            "description": "门店经营场景",
+            "sourceColumn": "门店类型",
+            "lineageTag": "b30d93ff-0934-4876-96ec-03dd93daf2bd",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "门店",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Source = Csv.Document(File.Contents(SourceFolder & \"\\门店.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Headers, {{\"门店ID\", type text}, {\"门店\", type text}, {\"区域\", type text}, {\"门店类型\", type text}}, \"en-US\")\nin\n    Typed"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "营业门店数",
+            "description": "当前日期与产品筛选范围内存在销售记录的门店数。",
+            "expression": "DISTINCTCOUNT('销售明细'[门店ID])",
+            "formatString": "#,##0",
+            "displayFolder": "销售",
+            "lineageTag": "d53fb7cb-f750-40f0-9fc0-e842b42b7630"
+          }
+        ]
+      },
+      {
+        "name": "产品",
+        "description": "每行一种产品；在 Power Query 中合并产品图片，避免双向关系。",
+        "lineageTag": "e950ec26-b4ba-4454-8d86-1b4bd8ed1e45",
+        "columns": [
+          {
+            "name": "产品ID",
+            "dataType": "string",
+            "description": "产品关系键",
+            "isHidden": true,
+            "isKey": true,
+            "isNullable": false,
+            "sourceColumn": "产品ID",
+            "lineageTag": "f867c488-d5fa-4f9a-a438-4a0dcf57601c",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "产品",
+            "dataType": "string",
+            "description": "产品显示名称",
+            "sourceColumn": "产品",
+            "lineageTag": "c3d3f033-0a06-4490-b5ba-1f4410830b15",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "品类",
+            "dataType": "string",
+            "description": "咖啡或茶饮等产品分组",
+            "sourceColumn": "品类",
+            "lineageTag": "5642bf5b-63db-43b2-a42c-f91c7ad81ad9",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "单价",
+            "dataType": "decimal",
+            "description": "示例产品标准售价，人民币元",
+            "sourceColumn": "单价",
+            "formatString": "¥#,##0.00",
+            "lineageTag": "230b5b60-9f2f-42be-8e31-e7fb5797c188",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "图片",
+            "dataType": "string",
+            "description": "产品图片的 base64 数据 URI，供图片卡片使用",
+            "sourceColumn": "图片",
+            "lineageTag": "22adbb06-f6b6-4258-a310-16feca6d8360",
+            "dataCategory": "ImageUrl",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "产品",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Products = let\n    Source = Csv.Document(File.Contents(SourceFolder & \"\\产品.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Headers, {{\"产品ID\", type text}, {\"产品\", type text}, {\"品类\", type text}, {\"单价\", Currency.Type}}, \"en-US\")\nin\n    Typed,\n    Images = let\n    Source = Csv.Document(File.Contents(SourceFolder & \"\\产品图片.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Headers, {{\"产品ID\", type text}, {\"图片\", type text}}, \"en-US\")\nin\n    Typed,\n    Joined = Table.NestedJoin(Products, {\"产品ID\"}, Images, {\"产品ID\"}, \"ImageRows\", JoinKind.LeftOuter),\n    Expanded = Table.ExpandTableColumn(Joined, \"ImageRows\", {\"图片\"}, {\"图片\"})\nin\n    Expanded"
+            }
+          }
+        ]
+      },
+      {
+        "name": "销售明细",
+        "description": "粒度：日期 × 门店 × 产品；金额为人民币元，数据完全虚构。",
+        "lineageTag": "ac52750e-3053-45fd-aa92-38a1194991dd",
+        "columns": [
+          {
+            "name": "日期",
+            "dataType": "dateTime",
+            "description": "营业日期",
+            "isHidden": true,
+            "sourceColumn": "日期",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "aa813435-1f23-4d58-852b-e4ebf8eb6a0b",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "门店ID",
+            "dataType": "string",
+            "description": "门店外键",
+            "isHidden": true,
+            "sourceColumn": "门店ID",
+            "lineageTag": "e822ee2b-b6e2-4a89-87e6-ceeccfee9b48",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "产品ID",
+            "dataType": "string",
+            "description": "产品外键",
+            "isHidden": true,
+            "sourceColumn": "产品ID",
+            "lineageTag": "2548c48e-fe7a-4ce5-942c-f58d07c190d9",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "杯数",
+            "dataType": "int64",
+            "description": "销量原始值；使用总杯数度量",
+            "isHidden": true,
+            "sourceColumn": "杯数",
+            "lineageTag": "9e390241-c595-484d-b3d8-a7c5d749b608",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "销售额",
+            "dataType": "decimal",
+            "description": "销售金额原始值；使用总销售额度量",
+            "isHidden": true,
+            "sourceColumn": "销售额",
+            "lineageTag": "5c71aadd-de35-4617-a601-c895654cf61a",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "销售明细",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Source = Csv.Document(File.Contents(SourceFolder & \"\\销售明细.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Headers, {{\"日期\", type date}, {\"门店ID\", type text}, {\"产品ID\", type text}, {\"杯数\", Int64.Type}, {\"销售额\", Currency.Type}}, \"en-US\")\nin\n    Typed"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "总销售额",
+            "description": "当前筛选范围内的销售额，人民币元。",
+            "expression": "SUM('销售明细'[销售额])",
+            "formatString": "¥#,##0.00",
+            "displayFolder": "销售",
+            "lineageTag": "1ed9a70e-9185-47ad-998b-9e620bdd7df4"
+          },
+          {
+            "name": "总杯数",
+            "description": "当前筛选范围内售出的杯数。",
+            "expression": "SUM('销售明细'[杯数])",
+            "formatString": "#,##0",
+            "displayFolder": "销售",
+            "lineageTag": "06de7838-23e3-4244-8312-a41494a984e8"
+          },
+          {
+            "name": "销售记录数",
+            "description": "日期×门店×产品组合记录数，不代表订单数。",
+            "expression": "COUNTROWS('销售明细')",
+            "formatString": "#,##0",
+            "displayFolder": "校验",
+            "lineageTag": "b9d51802-9a3d-4df9-81eb-fa6c896cf817"
+          },
+          {
+            "name": "平均每杯售价",
+            "description": "销售额除以杯数；无销量时为空。",
+            "expression": "DIVIDE([总销售额], [总杯数])",
+            "formatString": "¥#,##0.00",
+            "displayFolder": "销售",
+            "lineageTag": "1f6e6ccb-0c03-42aa-8e6a-e0e2cb63c57c"
+          },
+          {
+            "name": "上年销售额",
+            "description": "日期选择对应上一年同期销售额；超出示例日历时为空。",
+            "expression": "CALCULATE([总销售额], SAMEPERIODLASTYEAR('日期'[日期]))",
+            "formatString": "¥#,##0.00",
+            "displayFolder": "时间",
+            "lineageTag": "ebde5fc3-82d3-4a49-9bd0-c4b2b80a6ab4"
+          },
+          {
+            "name": "销售额同比",
+            "description": "（本期−上年同期）÷上年同期；上年空白或为零时为空。",
+            "expression": "VAR _prior = [上年销售额]\nRETURN\n    IF(NOT ISBLANK(_prior), DIVIDE([总销售额] - _prior, _prior))",
+            "formatString": "0.00%",
+            "displayFolder": "时间",
+            "lineageTag": "f333a63f-81b4-42f5-9b5f-74fcd36570cb"
+          },
+          {
+            "name": "年初至今销售额",
+            "description": "截至所选日期的当年累计销售额；在日期上下文中使用。",
+            "expression": "TOTALYTD([总销售额], '日期'[日期])",
+            "formatString": "¥#,##0.00",
+            "displayFolder": "时间",
+            "lineageTag": "e655ccf9-2707-451f-bcb6-55b6b21c1601"
+          },
+          {
+            "name": "2025 销售额",
+            "description": "当前日期选择与 2025 年的交集销售额。",
+            "expression": "CALCULATE([总销售额], KEEPFILTERS('日期'[年份] = 2025))",
+            "formatString": "¥#,##0.00",
+            "displayFolder": "校验",
+            "lineageTag": "9066f0ba-0987-4d6a-9dcc-0e25deadafd0"
+          },
+          {
+            "name": "产品销售占比",
+            "description": "分母移除整个产品维度筛选，保留门店和日期筛选。",
+            "expression": "DIVIDE([总销售额], CALCULATE([总销售额], REMOVEFILTERS('产品')))",
+            "formatString": "0.00%",
+            "displayFolder": "产品",
+            "lineageTag": "35dfc741-c78b-4b96-b021-8c8186effb06"
+          },
+          {
+            "name": "产品销售排名",
+            "description": "当前选择范围内产品按销售额降序密集排名；产品层级之外为空。",
+            "expression": "IF(ISINSCOPE('产品'[产品]), RANKX(ALLSELECTED('产品'[产品]), [总销售额], , DESC, DENSE))",
+            "formatString": "0",
+            "displayFolder": "产品",
+            "lineageTag": "34a7c319-3351-46ec-8e2b-a4ce2f890408"
+          }
+        ]
+      },
+      {
+        "name": "目标",
+        "description": "粒度：门店 × 年份；仅有 2025 年年度目标，不分摊到月份、日期或产品。",
+        "lineageTag": "db66603c-20db-4880-a305-6acc5945b1cd",
+        "columns": [
+          {
+            "name": "门店ID",
+            "dataType": "string",
+            "description": "门店外键",
+            "isHidden": true,
+            "sourceColumn": "门店ID",
+            "lineageTag": "7b77c75d-c497-469b-aa67-1aed213ff895",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "年份",
+            "dataType": "int64",
+            "description": "目标对应年度；由日期年份虚拟筛选",
+            "isHidden": true,
+            "sourceColumn": "年份",
+            "lineageTag": "6ebde416-bd2b-4f0b-b08a-e618d385c905",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "目标销售额",
+            "dataType": "decimal",
+            "description": "年度目标金额原始值",
+            "isHidden": true,
+            "sourceColumn": "目标销售额",
+            "lineageTag": "129507dc-4f99-4c9a-ae1e-87749aa60fc9",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "目标",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Source = Csv.Document(File.Contents(SourceFolder & \"\\目标.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Headers, {{\"门店ID\", type text}, {\"年份\", Int64.Type}, {\"目标销售额\", Currency.Type}}, \"en-US\")\nin\n    Typed"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "年度目标销售额",
+            "description": "仅在单一年份且未筛选产品或年以下日期属性时显示；支持门店筛选。未设目标的年度为空。",
+            "expression": "VAR _validContext =\n    HASONEVALUE('日期'[年份])\n        && NOT ISFILTERED('产品')\n        && NOT ISFILTERED('日期'[日期])\n        && NOT ISFILTERED('日期'[季度])\n        && NOT ISFILTERED('日期'[月份])\n        && NOT ISFILTERED('日期'[年月])\n        && NOT ISFILTERED('日期'[月份名称])\n        && NOT ISFILTERED('日期'[日])\n        && NOT ISFILTERED('日期'[星期序号])\nRETURN\n    IF(\n        _validContext,\n        CALCULATE(\n            SUM('目标'[目标销售额]),\n            TREATAS(VALUES('日期'[年份]), '目标'[年份])\n        )\n    )",
+            "formatString": "¥#,##0.00",
+            "displayFolder": "目标",
+            "lineageTag": "c1305290-266a-4fb3-9c63-ec3f4685214f"
+          },
+          {
+            "name": "年度完成率",
+            "description": "年度销售额÷年度目标；目标不适用或为零时为空。",
+            "expression": "DIVIDE([总销售额], [年度目标销售额])",
+            "formatString": "0.00%",
+            "displayFolder": "目标",
+            "lineageTag": "d6bbb974-c0e8-489c-8dff-44f75ac7c0db"
+          }
+        ]
+      },
+      {
+        "name": "日期",
+        "description": "2024-01-01 至 2025-12-31，连续每日一行；使用本表日期属性筛选。",
+        "lineageTag": "7fcc2226-2692-47ad-b4ec-e07190a766c1",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "日期",
+            "dataType": "dateTime",
+            "description": "连续日历日期，时间智能关系键",
+            "isUnique": true,
+            "sourceColumn": "日期",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "b93df04d-429b-459a-8cc2-f7603663953c",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "年份",
+            "dataType": "int64",
+            "description": "日历年度",
+            "sourceColumn": "年份",
+            "formatString": "0",
+            "lineageTag": "2a4b2c08-acf9-4269-ac42-aa9992cfa788",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "季度",
+            "dataType": "string",
+            "description": "日历季度 Q1–Q4",
+            "sourceColumn": "季度",
+            "lineageTag": "96e329a5-6ffc-45ce-9d2a-af8fd5e83823",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "月份",
+            "dataType": "int64",
+            "description": "月份序号 1–12",
+            "sourceColumn": "月份",
+            "formatString": "0",
+            "lineageTag": "21b89c18-37a0-4758-bb83-6eb18ef05741",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "年月",
+            "dataType": "string",
+            "description": "跨年月份标签 yyyy-MM",
+            "sourceColumn": "年月",
+            "lineageTag": "18893940-56f8-48da-b199-47e207a95487",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "月份名称",
+            "dataType": "string",
+            "description": "中文月份名称",
+            "sourceColumn": "月份名称",
+            "sortByColumn": "月份",
+            "lineageTag": "b9c0afb1-5219-4346-9bbc-af0c16ab8de1",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "日",
+            "dataType": "int64",
+            "description": "月份中的日序号",
+            "sourceColumn": "日",
+            "formatString": "0",
+            "lineageTag": "82802daf-ad64-48c9-bcd1-44049f5b8a87",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "星期序号",
+            "dataType": "int64",
+            "description": "星期一为 1，星期日为 7",
+            "sourceColumn": "星期序号",
+            "formatString": "0",
+            "lineageTag": "0bf78849-8562-4c9c-be49-4b26f6bf47ce",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "日期",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    StartDate = #date(2024, 1, 1),\n    EndDate = #date(2025, 12, 31),\n    Days = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1, 0, 0, 0)),\n    Dates = Table.FromColumns({Days}, type table [日期 = date]),\n    Years = Table.AddColumn(Dates, \"年份\", each Date.Year([日期]), Int64.Type),\n    Quarters = Table.AddColumn(Years, \"季度\", each \"Q\" & Text.From(Date.QuarterOfYear([日期])), type text),\n    Months = Table.AddColumn(Quarters, \"月份\", each Date.Month([日期]), Int64.Type),\n    YearMonths = Table.AddColumn(Months, \"年月\", each Date.ToText([日期], \"yyyy-MM\"), type text),\n    MonthNames = Table.AddColumn(YearMonths, \"月份名称\", each Text.From([月份]) & \"月\", type text),\n    DayNumbers = Table.AddColumn(MonthNames, \"日\", each Date.Day([日期]), Int64.Type),\n    Weekdays = Table.AddColumn(DayNumbers, \"星期序号\", each Date.DayOfWeek([日期], Day.Monday) + 1, Int64.Type)\nin\n    Weekdays"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "销售_日期",
+        "fromTable": "销售明细",
+        "fromColumn": "日期",
+        "toTable": "日期",
+        "toColumn": "日期"
+      },
+      {
+        "name": "销售_门店",
+        "fromTable": "销售明细",
+        "fromColumn": "门店ID",
+        "toTable": "门店",
+        "toColumn": "门店ID"
+      },
+      {
+        "name": "销售_产品",
+        "fromTable": "销售明细",
+        "fromColumn": "产品ID",
+        "toTable": "产品",
+        "toColumn": "产品ID"
+      },
+      {
+        "name": "目标_门店",
+        "fromTable": "目标",
+        "fromColumn": "门店ID",
+        "toTable": "门店",
+        "toColumn": "门店ID"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "SourceFolder",
+        "description": "示例 CSV 目录；迁移项目后在管理参数中修改。",
+        "kind": "m",
+        "expression": "\"C:/Users/Neo/AI_Project/powerbi-projects/coffee-kit-test/data\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "lineageTag": "8741929e-d3cb-4ccf-b1b5-d9751a1b8d12"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

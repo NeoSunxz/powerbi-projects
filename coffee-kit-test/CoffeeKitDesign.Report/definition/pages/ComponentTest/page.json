@@ -1,0 +1,135 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+    "name": "ComponentTest",
+    "displayName": "01 经营概览",
+    "displayOption": "FitToPage",
+    "width": 1440,
+    "height": 1100,
+    "objects": {
+        "background": [
+            {
+                "properties": {
+                    "color": {
+                        "solid": {
+                            "color": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "'#EFEBE5'"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "transparency": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "0D"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "Filter4c6296b01feb750908050f58",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "日期"
+                            }
+                        },
+                        "Property": "年份"
+                    }
+                },
+                "type": "Categorical",
+                "howCreated": "User",
+                "isLockedInViewMode": true,
+                "filter": {
+                    "Version": 2,
+                    "From": [
+                        {
+                            "Name": "calendar",
+                            "Entity": "日期",
+                            "Type": 0
+                        }
+                    ],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "In": {
+                                    "Expressions": [
+                                        {
+                                            "Column": {
+                                                "Expression": {
+                                                    "SourceRef": {
+                                                        "Source": "calendar"
+                                                    }
+                                                },
+                                                "Property": "年份"
+                                            }
+                                        }
+                                    ],
+                                    "Values": [
+                                        [
+                                            {
+                                                "Literal": {
+                                                    "Value": "2025L"
+                                                }
+                                            }
+                                        ]
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "visualInteractions": [
+        {
+            "source": "22a902ce8a706d440a7a",
+            "target": "2d4a8cee1098462a2fa9",
+            "type": "NoFilter"
+        },
+        {
+            "source": "22a902ce8a706d440a7a",
+            "target": "9226ea31a0ce55a2dc90",
+            "type": "NoFilter"
+        },
+        {
+            "source": "d8926596edd287a2d1af",
+            "target": "2d4a8cee1098462a2fa9",
+            "type": "NoFilter"
+        },
+        {
+            "source": "d8926596edd287a2d1af",
+            "target": "9226ea31a0ce55a2dc90",
+            "type": "NoFilter"
+        },
+        {
+            "source": "9226ea31a0ce55a2dc90",
+            "target": "22a902ce8a706d440a7a",
+            "type": "DataFilter"
+        },
+        {
+            "source": "9226ea31a0ce55a2dc90",
+            "target": "d8926596edd287a2d1af",
+            "type": "DataFilter"
+        },
+        {
+            "source": "22a902ce8a706d440a7a",
+            "target": "d8926596edd287a2d1af",
+            "type": "DataFilter"
+        },
+        {
+            "source": "d8926596edd287a2d1af",
+            "target": "22a902ce8a706d440a7a",
+            "type": "DataFilter"
+        }
+    ]
+}

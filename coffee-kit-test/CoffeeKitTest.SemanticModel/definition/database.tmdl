@@ -1,0 +1,4 @@
+/// powerbi-kit fictional coffee sample; isolated local Import model
+database
+	compatibilityLevel: 1702
+

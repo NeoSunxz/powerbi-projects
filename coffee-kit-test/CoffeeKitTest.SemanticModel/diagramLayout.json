@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 906.52662191968966,
+            "y": 135.01323813913223
+          },
+          "nodeIndex": "目标",
+          "nodeLineageTag": "db66603c-20db-4880-a305-6acc5945b1cd",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.00317902761537,
+            "y": 275.56497275054039
+          },
+          "nodeIndex": "销售明细",
+          "nodeLineageTag": "ac52750e-3053-45fd-aa92-38a1194991dd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 569.54914608140894
+          },
+          "nodeIndex": "产品",
+          "nodeLineageTag": "e950ec26-b4ba-4454-8d86-1b4bd8ed1e45",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 622.32232848573517,
+            "y": 61.987138070224205
+          },
+          "nodeIndex": "门店",
+          "nodeLineageTag": "f1779fd1-9794-425e-b94f-1d3ea22eff24",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 183.0491582309362,
+            "y": -50
+          },
+          "nodeIndex": "日期",
+          "nodeLineageTag": "7fcc2226-2692-47ad-b4ec-e07190a766c1",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "所有表",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "所有表",
+  "defaultDiagram": "所有表"
+}

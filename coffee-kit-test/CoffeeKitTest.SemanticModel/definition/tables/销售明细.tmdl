@@ -1,0 +1,120 @@
+/// 粒度：日期 × 门店 × 产品；金额为人民币元，数据完全虚构。
+table 销售明细
+	lineageTag: ac52750e-3053-45fd-aa92-38a1194991dd
+
+	/// 当前筛选范围内的销售额，人民币元。
+	measure 总销售额 = SUM('销售明细'[销售额])
+		formatString: ¥#,##0.00
+		displayFolder: 销售
+		lineageTag: 1ed9a70e-9185-47ad-998b-9e620bdd7df4
+
+	/// 当前筛选范围内售出的杯数。
+	measure 总杯数 = SUM('销售明细'[杯数])
+		formatString: #,##0
+		displayFolder: 销售
+		lineageTag: 06de7838-23e3-4244-8312-a41494a984e8
+
+	/// 日期×门店×产品组合记录数，不代表订单数。
+	measure 销售记录数 = COUNTROWS('销售明细')
+		formatString: #,##0
+		displayFolder: 校验
+		lineageTag: b9d51802-9a3d-4df9-81eb-fa6c896cf817
+
+	/// 销售额除以杯数；无销量时为空。
+	measure 平均每杯售价 = DIVIDE([总销售额], [总杯数])
+		formatString: ¥#,##0.00
+		displayFolder: 销售
+		lineageTag: 1f6e6ccb-0c03-42aa-8e6a-e0e2cb63c57c
+
+	/// 日期选择对应上一年同期销售额；超出示例日历时为空。
+	measure 上年销售额 = CALCULATE([总销售额], SAMEPERIODLASTYEAR('日期'[日期]))
+		formatString: ¥#,##0.00
+		displayFolder: 时间
+		lineageTag: ebde5fc3-82d3-4a49-9bd0-c4b2b80a6ab4
+
+	/// （本期−上年同期）÷上年同期；上年空白或为零时为空。
+	measure 销售额同比 =
+			VAR _prior = [上年销售额]
+			RETURN
+			    IF(NOT ISBLANK(_prior), DIVIDE([总销售额] - _prior, _prior))
+		formatString: 0.00%
+		displayFolder: 时间
+		lineageTag: f333a63f-81b4-42f5-9b5f-74fcd36570cb
+
+	/// 截至所选日期的当年累计销售额；在日期上下文中使用。
+	measure 年初至今销售额 = TOTALYTD([总销售额], '日期'[日期])
+		formatString: ¥#,##0.00
+		displayFolder: 时间
+		lineageTag: e655ccf9-2707-451f-bcb6-55b6b21c1601
+
+	/// 当前日期选择与 2025 年的交集销售额。
+	measure '2025 销售额' = CALCULATE([总销售额], KEEPFILTERS('日期'[年份] = 2025))
+		formatString: ¥#,##0.00
+		displayFolder: 校验
+		lineageTag: 9066f0ba-0987-4d6a-9dcc-0e25deadafd0
+
+	/// 分母移除整个产品维度筛选，保留门店和日期筛选。
+	measure 产品销售占比 = DIVIDE([总销售额], CALCULATE([总销售额], REMOVEFILTERS('产品')))
+		formatString: 0.00%
+		displayFolder: 产品
+		lineageTag: 35dfc741-c78b-4b96-b021-8c8186effb06
+
+	/// 当前选择范围内产品按销售额降序密集排名；产品层级之外为空。
+	measure 产品销售排名 = IF(ISINSCOPE('产品'[产品]), RANKX(ALLSELECTED('产品'[产品]), [总销售额], , DESC, DENSE))
+		formatString: 0
+		displayFolder: 产品
+		lineageTag: 34a7c319-3351-46ec-8e2b-a4ce2f890408
+
+	/// 营业日期
+	column 日期
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: aa813435-1f23-4d58-852b-e4ebf8eb6a0b
+		summarizeBy: none
+		sourceColumn: 日期
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// 门店外键
+	column 门店ID
+		dataType: string
+		isHidden
+		lineageTag: e822ee2b-b6e2-4a89-87e6-ceeccfee9b48
+		summarizeBy: none
+		sourceColumn: 门店ID
+
+	/// 产品外键
+	column 产品ID
+		dataType: string
+		isHidden
+		lineageTag: 2548c48e-fe7a-4ce5-942c-f58d07c190d9
+		summarizeBy: none
+		sourceColumn: 产品ID
+
+	/// 销量原始值；使用总杯数度量
+	column 杯数
+		dataType: int64
+		isHidden
+		lineageTag: 9e390241-c595-484d-b3d8-a7c5d749b608
+		summarizeBy: none
+		sourceColumn: 杯数
+
+	/// 销售金额原始值；使用总销售额度量
+	column 销售额
+		dataType: decimal
+		isHidden
+		lineageTag: 5c71aadd-de35-4617-a601-c895654cf61a
+		summarizeBy: none
+		sourceColumn: 销售额
+
+	partition 销售明细 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SourceFolder & "\销售明细.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"日期", type date}, {"门店ID", type text}, {"产品ID", type text}, {"杯数", Int64.Type}, {"销售额", Currency.Type}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,11 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+    "metadata": {
+        "type": "Report",
+        "displayName": "CoffeeKitDesign"
+    },
+    "config": {
+        "version": "2.0",
+        "logicalId": "8d59d7d4-eb3f-5b7b-871e-aa0400c849e5"
+    }
+}

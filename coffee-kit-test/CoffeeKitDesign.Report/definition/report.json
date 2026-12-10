@@ -1,0 +1,101 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+    "themeCollection": {
+        "customTheme": {
+            "name": "OatLatteCoffee-9f40bc17.json",
+            "type": "RegisteredResources",
+            "reportVersionAtImport": {
+                "visual": "2.9.0",
+                "page": "2.0.0",
+                "report": "3.3.0"
+            }
+        }
+    },
+    "objects": {
+        "outspacePane": [
+            {
+                "properties": {
+                    "expanded": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "false"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "settings": {
+        "useEnhancedTooltips": false,
+        "defaultFilterActionIsDataFilter": true
+    },
+    "resourcePackages": [
+        {
+            "name": "bulletChartC2F42D2940444270A9C92188FCA9099A",
+            "type": "CustomVisual",
+            "items": [
+                {
+                    "name": "bulletChartC2F42D2940444270A9C92188FCA9099A.pbiviz.json",
+                    "path": "bulletChartC2F42D2940444270A9C92188FCA9099A.pbiviz.json",
+                    "type": "CustomVisualMetadata"
+                }
+            ]
+        },
+        {
+            "name": "bumpChart38833653EEAE46F99CD49891ADEC284A",
+            "type": "CustomVisual",
+            "items": [
+                {
+                    "name": "bumpChart38833653EEAE46F99CD49891ADEC284A.pbiviz.json",
+                    "path": "bumpChart38833653EEAE46F99CD49891ADEC284A.pbiviz.json",
+                    "type": "CustomVisualMetadata"
+                }
+            ]
+        },
+        {
+            "name": "calendarHeatmap0F02F030DEF64A70A1A5B3A7AEDEC84A",
+            "type": "CustomVisual",
+            "items": [
+                {
+                    "name": "calendarHeatmap0F02F030DEF64A70A1A5B3A7AEDEC84A.pbiviz.json",
+                    "path": "calendarHeatmap0F02F030DEF64A70A1A5B3A7AEDEC84A.pbiviz.json",
+                    "type": "CustomVisualMetadata"
+                }
+            ]
+        },
+        {
+            "name": "imageCardsE638D425AFF44F59AD31ACEFE82FE819",
+            "type": "CustomVisual",
+            "items": [
+                {
+                    "name": "imageCardsE638D425AFF44F59AD31ACEFE82FE819.pbiviz.json",
+                    "path": "imageCardsE638D425AFF44F59AD31ACEFE82FE819.pbiviz.json",
+                    "type": "CustomVisualMetadata"
+                }
+            ]
+        },
+        {
+            "name": "paretoChart813ED81E08E042B89F080945475ACCF5",
+            "type": "CustomVisual",
+            "items": [
+                {
+                    "name": "paretoChart813ED81E08E042B89F080945475ACCF5.pbiviz.json",
+                    "path": "paretoChart813ED81E08E042B89F080945475ACCF5.pbiviz.json",
+                    "type": "CustomVisualMetadata"
+                }
+            ]
+        },
+        {
+            "name": "RegisteredResources",
+            "type": "RegisteredResources",
+            "items": [
+                {
+                    "name": "OatLatteCoffee-9f40bc17.json",
+                    "path": "OatLatteCoffee-9f40bc17.json",
+                    "type": "CustomTheme"
+                }
+            ]
+        }
+    ]
+}

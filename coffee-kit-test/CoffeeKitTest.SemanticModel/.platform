@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "CoffeeKitTest"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1bf4726e-5c20-4b25-9b18-9d9288d055ba"
+  }
+}

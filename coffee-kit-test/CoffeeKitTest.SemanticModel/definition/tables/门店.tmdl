@@ -1,0 +1,51 @@
+/// 每行一家虚构咖啡门店；门店ID 唯一。
+table 门店
+	lineageTag: f1779fd1-9794-425e-b94f-1d3ea22eff24
+
+	/// 当前日期与产品筛选范围内存在销售记录的门店数。
+	measure 营业门店数 = DISTINCTCOUNT('销售明细'[门店ID])
+		formatString: #,##0
+		displayFolder: 销售
+		lineageTag: d53fb7cb-f750-40f0-9fc0-e842b42b7630
+
+	/// 门店关系键
+	column 门店ID
+		dataType: string
+		isHidden
+		isKey
+		isNullable: false
+		lineageTag: 23be1603-b038-448e-9888-2a9fe41f8246
+		summarizeBy: none
+		sourceColumn: 门店ID
+
+	/// 用于门店比较与筛选
+	column 门店
+		dataType: string
+		lineageTag: ed181ceb-5995-4e80-8e98-8656cbf02513
+		summarizeBy: none
+		sourceColumn: 门店
+
+	/// 门店所在业务区域
+	column 区域
+		dataType: string
+		lineageTag: d0c4c76c-e065-4a5e-ab28-1ea2074a601e
+		summarizeBy: none
+		sourceColumn: 区域
+
+	/// 门店经营场景
+	column 门店类型
+		dataType: string
+		lineageTag: b30d93ff-0934-4876-96ec-03dd93daf2bd
+		summarizeBy: none
+		sourceColumn: 门店类型
+
+	partition 门店 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SourceFolder & "\门店.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"门店ID", type text}, {"门店", type text}, {"区域", type text}, {"门店类型", type text}}, "en-US")
+				in
+				    Typed
+

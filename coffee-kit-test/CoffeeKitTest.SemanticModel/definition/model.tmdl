@@ -1,0 +1,21 @@
+model CoffeeKitTest
+	culture: zh-CN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: zh-CN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["门店","产品","销售明细","目标","日期","SourceFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 门店
+ref table 产品
+ref table 销售明细
+ref table 目标
+ref table 日期
+

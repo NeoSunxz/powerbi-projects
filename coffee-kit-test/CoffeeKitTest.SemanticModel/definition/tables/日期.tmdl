@@ -1,0 +1,88 @@
+/// 2024-01-01 至 2025-12-31，连续每日一行；使用本表日期属性筛选。
+table 日期
+	lineageTag: 7fcc2226-2692-47ad-b4ec-e07190a766c1
+	dataCategory: Time
+
+	/// 连续日历日期，时间智能关系键
+	column 日期
+		dataType: dateTime
+		isUnique
+		formatString: yyyy-MM-dd
+		lineageTag: b93df04d-429b-459a-8cc2-f7603663953c
+		summarizeBy: none
+		sourceColumn: 日期
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// 日历年度
+	column 年份
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a4b2c08-acf9-4269-ac42-aa9992cfa788
+		summarizeBy: none
+		sourceColumn: 年份
+
+	/// 日历季度 Q1–Q4
+	column 季度
+		dataType: string
+		lineageTag: 96e329a5-6ffc-45ce-9d2a-af8fd5e83823
+		summarizeBy: none
+		sourceColumn: 季度
+
+	/// 月份序号 1–12
+	column 月份
+		dataType: int64
+		formatString: 0
+		lineageTag: 21b89c18-37a0-4758-bb83-6eb18ef05741
+		summarizeBy: none
+		sourceColumn: 月份
+
+	/// 跨年月份标签 yyyy-MM
+	column 年月
+		dataType: string
+		lineageTag: 18893940-56f8-48da-b199-47e207a95487
+		summarizeBy: none
+		sourceColumn: 年月
+
+	/// 中文月份名称
+	column 月份名称
+		dataType: string
+		lineageTag: b9c0afb1-5219-4346-9bbc-af0c16ab8de1
+		summarizeBy: none
+		sourceColumn: 月份名称
+		sortByColumn: 月份
+
+	/// 月份中的日序号
+	column 日
+		dataType: int64
+		formatString: 0
+		lineageTag: 82802daf-ad64-48c9-bcd1-44049f5b8a87
+		summarizeBy: none
+		sourceColumn: 日
+
+	/// 星期一为 1，星期日为 7
+	column 星期序号
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bf78849-8562-4c9c-be49-4b26f6bf47ce
+		summarizeBy: none
+		sourceColumn: 星期序号
+
+	partition 日期 = m
+		mode: import
+		source =
+				let
+				    StartDate = #date(2024, 1, 1),
+				    EndDate = #date(2025, 12, 31),
+				    Days = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1, 0, 0, 0)),
+				    Dates = Table.FromColumns({Days}, type table [日期 = date]),
+				    Years = Table.AddColumn(Dates, "年份", each Date.Year([日期]), Int64.Type),
+				    Quarters = Table.AddColumn(Years, "季度", each "Q" & Text.From(Date.QuarterOfYear([日期])), type text),
+				    Months = Table.AddColumn(Quarters, "月份", each Date.Month([日期]), Int64.Type),
+				    YearMonths = Table.AddColumn(Months, "年月", each Date.ToText([日期], "yyyy-MM"), type text),
+				    MonthNames = Table.AddColumn(YearMonths, "月份名称", each Text.From([月份]) & "月", type text),
+				    DayNumbers = Table.AddColumn(MonthNames, "日", each Date.Day([日期]), Int64.Type),
+				    Weekdays = Table.AddColumn(DayNumbers, "星期序号", each Date.DayOfWeek([日期], Day.Monday) + 1, Int64.Type)
+				in
+				    Weekdays
+

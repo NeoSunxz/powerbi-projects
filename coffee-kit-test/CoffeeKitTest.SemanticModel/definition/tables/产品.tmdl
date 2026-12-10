@@ -1,0 +1,65 @@
+/// 每行一种产品；在 Power Query 中合并产品图片，避免双向关系。
+table 产品
+	lineageTag: e950ec26-b4ba-4454-8d86-1b4bd8ed1e45
+
+	/// 产品关系键
+	column 产品ID
+		dataType: string
+		isHidden
+		isKey
+		isNullable: false
+		lineageTag: f867c488-d5fa-4f9a-a438-4a0dcf57601c
+		summarizeBy: none
+		sourceColumn: 产品ID
+
+	/// 产品显示名称
+	column 产品
+		dataType: string
+		lineageTag: c3d3f033-0a06-4490-b5ba-1f4410830b15
+		summarizeBy: none
+		sourceColumn: 产品
+
+	/// 咖啡或茶饮等产品分组
+	column 品类
+		dataType: string
+		lineageTag: 5642bf5b-63db-43b2-a42c-f91c7ad81ad9
+		summarizeBy: none
+		sourceColumn: 品类
+
+	/// 示例产品标准售价，人民币元
+	column 单价
+		dataType: decimal
+		formatString: ¥#,##0.00
+		lineageTag: 230b5b60-9f2f-42be-8e31-e7fb5797c188
+		summarizeBy: none
+		sourceColumn: 单价
+
+	/// 产品图片的 base64 数据 URI，供图片卡片使用
+	column 图片
+		dataType: string
+		lineageTag: 22adbb06-f6b6-4258-a310-16feca6d8360
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: 图片
+
+	partition 产品 = m
+		mode: import
+		source =
+				let
+				    Products = let
+				    Source = Csv.Document(File.Contents(SourceFolder & "\产品.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"产品ID", type text}, {"产品", type text}, {"品类", type text}, {"单价", Currency.Type}}, "en-US")
+				in
+				    Typed,
+				    Images = let
+				    Source = Csv.Document(File.Contents(SourceFolder & "\产品图片.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"产品ID", type text}, {"图片", type text}}, "en-US")
+				in
+				    Typed,
+				    Joined = Table.NestedJoin(Products, {"产品ID"}, Images, {"产品ID"}, "ImageRows", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Joined, "ImageRows", {"图片"}, {"图片"})
+				in
+				    Expanded
+

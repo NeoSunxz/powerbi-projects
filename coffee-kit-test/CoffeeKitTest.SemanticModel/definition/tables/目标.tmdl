@@ -1,0 +1,68 @@
+/// 粒度：门店 × 年份；仅有 2025 年年度目标，不分摊到月份、日期或产品。
+table 目标
+	lineageTag: db66603c-20db-4880-a305-6acc5945b1cd
+
+	/// 仅在单一年份且未筛选产品或年以下日期属性时显示；支持门店筛选。未设目标的年度为空。
+	measure 年度目标销售额 =
+			VAR _validContext =
+			    HASONEVALUE('日期'[年份])
+			        && NOT ISFILTERED('产品')
+			        && NOT ISFILTERED('日期'[日期])
+			        && NOT ISFILTERED('日期'[季度])
+			        && NOT ISFILTERED('日期'[月份])
+			        && NOT ISFILTERED('日期'[年月])
+			        && NOT ISFILTERED('日期'[月份名称])
+			        && NOT ISFILTERED('日期'[日])
+			        && NOT ISFILTERED('日期'[星期序号])
+			RETURN
+			    IF(
+			        _validContext,
+			        CALCULATE(
+			            SUM('目标'[目标销售额]),
+			            TREATAS(VALUES('日期'[年份]), '目标'[年份])
+			        )
+			    )
+		formatString: ¥#,##0.00
+		displayFolder: 目标
+		lineageTag: c1305290-266a-4fb3-9c63-ec3f4685214f
+
+	/// 年度销售额÷年度目标；目标不适用或为零时为空。
+	measure 年度完成率 = DIVIDE([总销售额], [年度目标销售额])
+		formatString: 0.00%
+		displayFolder: 目标
+		lineageTag: d6bbb974-c0e8-489c-8dff-44f75ac7c0db
+
+	/// 门店外键
+	column 门店ID
+		dataType: string
+		isHidden
+		lineageTag: 7b77c75d-c497-469b-aa67-1aed213ff895
+		summarizeBy: none
+		sourceColumn: 门店ID
+
+	/// 目标对应年度；由日期年份虚拟筛选
+	column 年份
+		dataType: int64
+		isHidden
+		lineageTag: 6ebde416-bd2b-4f0b-b08a-e618d385c905
+		summarizeBy: none
+		sourceColumn: 年份
+
+	/// 年度目标金额原始值
+	column 目标销售额
+		dataType: decimal
+		isHidden
+		lineageTag: 129507dc-4f99-4c9a-ae1e-87749aa60fc9
+		summarizeBy: none
+		sourceColumn: 目标销售额
+
+	partition 目标 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SourceFolder & "\目标.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"门店ID", type text}, {"年份", Int64.Type}, {"目标销售额", Currency.Type}}, "en-US")
+				in
+				    Typed
+

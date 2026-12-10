@@ -1,0 +1,379 @@
+{
+    "scope": "CSV reconciliation, PBIR schema, offline MCP metadata and package integrity; no M refresh or DAX execution",
+    "passed": 53,
+    "total": 53,
+    "checks": [
+        {
+            "check": "销售明细: row count",
+            "passed": true,
+            "actual": 38680
+        },
+        {
+            "check": "销售明细: unique grain",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "销售明细: no empty values",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "门店: row count",
+            "passed": true,
+            "actual": 6
+        },
+        {
+            "check": "门店: unique grain",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "门店: no empty values",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "产品: row count",
+            "passed": true,
+            "actual": 10
+        },
+        {
+            "check": "产品: unique grain",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "产品: no empty values",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "目标: row count",
+            "passed": true,
+            "actual": 6
+        },
+        {
+            "check": "目标: unique grain",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "目标: no empty values",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "产品图片: row count",
+            "passed": true,
+            "actual": 10
+        },
+        {
+            "check": "产品图片: unique grain",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "产品图片: no empty values",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "Sales store foreign keys",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "Sales product foreign keys",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "Target store foreign keys",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "Target year",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "Date coverage",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "Image coverage",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "Positive quantity and amounts",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "Revenue reconciles to price times cups",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "Image text limit",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "Image data URI payloads",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "2024 revenue",
+            "passed": true,
+            "actual": "2048282"
+        },
+        {
+            "check": "2025 revenue",
+            "passed": true,
+            "actual": "2152694"
+        },
+        {
+            "check": "Total revenue",
+            "passed": true,
+            "actual": "4200976"
+        },
+        {
+            "check": "Total cups",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "Annual targets",
+            "passed": true,
+            "actual": "2180000"
+        },
+        {
+            "check": "Product shares sum to one",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "PBIR version schema",
+            "passed": true,
+            "actual": []
+        },
+        {
+            "check": "PBIR pbip schema",
+            "passed": true,
+            "actual": []
+        },
+        {
+            "check": "PBIR pbism schema",
+            "passed": true,
+            "actual": []
+        },
+        {
+            "check": "PBIR pbir schema",
+            "passed": true,
+            "actual": []
+        },
+        {
+            "check": "PBIR report schema",
+            "passed": true,
+            "actual": []
+        },
+        {
+            "check": "PBIR pages schema",
+            "passed": true,
+            "actual": []
+        },
+        {
+            "check": "PBIR page schema",
+            "passed": true,
+            "actual": []
+        },
+        {
+            "check": "MCP table inspection",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "MCP model column count",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "MCP measures and formats",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "MCP relationships",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "Five component packages",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "bullet-chart.pbiviz: ZIP integrity",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "bump-chart.pbiviz: ZIP integrity",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "calendar-heatmap.pbiviz: ZIP integrity",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "image-cards.pbiviz: ZIP integrity",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "pareto-chart.pbiviz: ZIP integrity",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "产品.csv: unchanged source",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "产品图片.csv: unchanged source",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "目标.csv: unchanged source",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "销售明细.csv: unchanged source",
+            "passed": true,
+            "actual": null
+        },
+        {
+            "check": "门店.csv: unchanged source",
+            "passed": true,
+            "actual": null
+        }
+    ],
+    "baseline": {
+        "yearSales": {
+            "2024": "2048282",
+            "2025": "2152694"
+        },
+        "storeYearSales": [
+            {
+                "year": "2024",
+                "storeId": "S01",
+                "sales": "318148"
+            },
+            {
+                "year": "2024",
+                "storeId": "S02",
+                "sales": "429322"
+            },
+            {
+                "year": "2024",
+                "storeId": "S03",
+                "sales": "451366"
+            },
+            {
+                "year": "2024",
+                "storeId": "S04",
+                "sales": "240405"
+            },
+            {
+                "year": "2024",
+                "storeId": "S05",
+                "sales": "248060"
+            },
+            {
+                "year": "2024",
+                "storeId": "S06",
+                "sales": "360981"
+            },
+            {
+                "year": "2025",
+                "storeId": "S01",
+                "sales": "335990"
+            },
+            {
+                "year": "2025",
+                "storeId": "S02",
+                "sales": "456552"
+            },
+            {
+                "year": "2025",
+                "storeId": "S03",
+                "sales": "468820"
+            },
+            {
+                "year": "2025",
+                "storeId": "S04",
+                "sales": "255159"
+            },
+            {
+                "year": "2025",
+                "storeId": "S05",
+                "sales": "263253"
+            },
+            {
+                "year": "2025",
+                "storeId": "S06",
+                "sales": "372920"
+            }
+        ],
+        "productSales": {
+            "P01": "519780",
+            "P02": "1029842",
+            "P03": "633550",
+            "P04": "776724",
+            "P05": "185120",
+            "P06": "291288",
+            "P07": "231280",
+            "P08": "230888",
+            "P09": "110340",
+            "P10": "192164"
+        },
+        "monthSales": {
+            "2024-01": "184082",
+            "2024-02": "161383",
+            "2024-03": "184729",
+            "2024-04": "175106",
+            "2024-05": "170607",
+            "2024-06": "162823",
+            "2024-07": "144549",
+            "2024-08": "147280",
+            "2024-09": "164360",
+            "2024-10": "176956",
+            "2024-11": "180849",
+            "2024-12": "195558",
+            "2025-01": "196090",
+            "2025-02": "164155",
+            "2025-03": "190025",
+            "2025-04": "185936",
+            "2025-05": "180775",
+            "2025-06": "168929",
+            "2025-07": "156332",
+            "2025-08": "157012",
+            "2025-09": "169257",
+            "2025-10": "188031",
+            "2025-11": "190082",
+            "2025-12": "206070"
+        },
+        "completion2025": "0.9874743119266055045871559633"
+    }
+}
