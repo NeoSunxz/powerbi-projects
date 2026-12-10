@@ -43,14 +43,16 @@ for i, (key, col, text) in enumerate([("slicer-region", "区域", "区域"), ("s
 # 第 2 行：今年和去年每月对比 + 各品类每月（看淡旺季）
 visual("trend", "lineChart", (G, 200, 936, 424), {"Category": [column("日期", "月份")], "Y": [measure(S, "2025 销售额"), measure(S, "2024 销售额")]},
        title="每月销售额：2025 和 2024")
-visual("category-month", "columnChart", (968, 200, 936, 424), {"Category": [column("日期", "月份")], "Series": [column("产品", "品类")], "Y": [measure(S, "2025 销售额")]},
-       title="2025 年各品类每月销售额")
+# 咖啡占四分之三，普通堆积柱里其他品类只剩一条细边；改成 100% 堆积，看每月的品类占比（茶饮夏天占比升高）
+visual("category-month", "hundredPercentStackedColumnChart", (968, 200, 936, 424), {"Category": [column("日期", "月份")], "Series": [column("产品", "品类")], "Y": [measure(S, "2025 销售额")]},
+       title="2025 年每月品类占比")
 # 第 3 行：门店完成率 + 门店明细表 + 产品排行
 visual("store-rate", "clusteredBarChart", (G, 640, 560, 424), {"Category": [column("门店", "门店")], "Y": [measure(D, "完成率")]},
        title="各门店目标完成率", sort=measure(D, "完成率"), objects={"labels": [{"properties": {"show": lit("true")}}]})
 visual("store-table", "tableEx", (592, 640, 760, 424),
        {"Values": [column("门店", "门店"), column("门店", "区域"), column("门店", "门店类型"), measure(S, "2025 销售额"), measure(D, "目标总额"), measure(D, "完成率"), measure(S, "同比增长")]},
-       title="门店明细", sort=measure(S, "2025 销售额"))
+       title="门店明细", sort=measure(S, "2025 销售额"),
+       objects={"grid": [{"properties": {"textSize": lit("15D")}}]})
 visual("product", "clusteredBarChart", (1368, 640, 536, 424), {"Category": [column("产品", "产品")], "Y": [measure(S, "2025 销售额")]},
        title="2025 年各产品销售额", sort=measure(S, "2025 销售额"))
 print("ok", len(list((PAGE / "visuals").iterdir())))
