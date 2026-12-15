@@ -54,6 +54,7 @@
         "page": "03 大事记",
         "visual": "timelineChartC64480B95C62BCE586D4E9005EF7692C",
         "component": "timeline-chart.pbiviz",
-        "sha256": "70c1f395afcfd0719bd2df51f284891b46c0b0ec402e5e408a0b75719b43e140"
+        "sha256": "a8c73e35d7e55d489423e75148727d0a9cf20dec7698c416a86942c003a59555",
+        "version": "1.0.1.0"
     }
 }
