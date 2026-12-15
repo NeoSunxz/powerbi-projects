@@ -140,8 +140,8 @@ def year_filter(label):
     }
 
 
-def make_page(name, display_name, template):
-    return {
+def make_page(name, display_name, template, with_year=True):
+    page = {
         '$schema': template['$schema'],
         'name': name,
         'displayName': display_name,
@@ -149,8 +149,10 @@ def make_page(name, display_name, template):
         'width': WIDTH,
         'height': HEIGHT,
         'objects': {'background': entry({'color': fill(COLORS['canvas']), 'transparency': literal(0)})},
-        'filterConfig': {'filters': [year_filter(name)]},
     }
+    if with_year:
+        page['filterConfig'] = {'filters': [year_filter(name)]}
+    return page
 
 
 def custom_objects(values):
@@ -251,12 +253,25 @@ def main():
     ]
     product_page['visualInteractions'] = [{'source': identity(source), 'target': identity(target), 'type': 'DataFilter'} for source, target in [('product-bump', 'product-images'), ('product-images', 'product-bump'), ('product-bump', 'product-metrics'), ('product-images', 'product-metrics')]]
     persist_page(product_page, product_visuals)
+    timeline_page_id = identity('coffee-timeline-page')
+    timeline_page = make_page(timeline_page_id, '03 大事记', template, with_year=False)
+    timeline_visuals = [
+        textbox('timeline-eyebrow', 'COFFEE / MILESTONES', 32, 16, 700, 24, 12, COLORS['blue'], True),
+        textbox('timeline-title', '这一年，发生了什么', 32, 40, 800, 56, 32, COLORS['ink'], True),
+        textbox('timeline-description', '2024–2025 年度大事记 · 一条时间轴排完', 32, 96, 840, 28, 15, COLORS['muted']),
+        slicer('timeline-year', '日期', '年份', '年份', 976),
+        slicer('timeline-category', '大事记', '类别', '类别', 1200),
+        custom('timeline-main', packages['timeline-chart'], 32, 160, 1376, 760, {'date': [projection('大事记', '日期')], 'title': [projection('大事记', '事件')], 'category': [projection('大事记', '类别')], 'detail': [projection('大事记', '说明')]}, '01 / 里程碑时间轴', '一行一件事 · 卡片上下交错，挨得近自动错层；点卡片可筛选同页其他图', {'layout': {'orientation': 'auto', 'proportional': False}, 'card': {'showDetail': True, 'dateFormat': 'ymd', 'maxWidth': 190}, 'axis': {'tick': 'auto', 'lineWidth': 2, 'showToday': False}, 'legend': {'show': True, 'position': 'top'}}),
+        textbox('timeline-footer', '筛选年份或类别可看对应事件；全公司事件没有门店ID，不在门店筛选里。数据为虚构咖啡店测试样例。', 32, 1048, 1376, 28, 13, COLORS['muted']),
+    ]
+    timeline_page['visualInteractions'] = [{'source': identity('timeline-main'), 'target': identity('timeline-main'), 'type': 'DataFilter'}]
+    persist_page(timeline_page, timeline_visuals)
     index_path = REPORT / 'definition' / 'pages' / 'pages.json'
     index = read_json(ORIGINAL_REPORT / 'definition' / 'pages' / 'pages.json')
-    index['pageOrder'] = list(dict.fromkeys(['ComponentTest', product_page_id] + index.get('pageOrder', [])))
+    index['pageOrder'] = list(dict.fromkeys(['ComponentTest', product_page_id, timeline_page_id] + index.get('pageOrder', [])))
     index['activePageName'] = 'ComponentTest'
     write_json(index_path, index)
-    manifest = {'backup': str(backup), 'componentPackages': packages, 'pages': [{'name': page['name'], 'displayName': page['displayName'], 'visualCount': len(items)} for page, items in [(overview, overview_visuals), (product_page, product_visuals)]], 'modelModified': False, 'componentSourceModified': False}
+    manifest = {'backup': str(backup), 'componentPackages': packages, 'pages': [{'name': page['name'], 'displayName': page['displayName'], 'visualCount': len(items)} for page, items in [(overview, overview_visuals), (product_page, product_visuals), (timeline_page, timeline_visuals)]], 'modelModified': False, 'componentSourceModified': False}
     write_json(PROJECT / 'validation' / 'report-design-manifest.json', manifest)
     print(json.dumps(manifest, ensure_ascii=False))
 

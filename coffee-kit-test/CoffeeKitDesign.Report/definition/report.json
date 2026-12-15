@@ -87,6 +87,17 @@
             ]
         },
         {
+            "name": "timelineChartC64480B95C62BCE586D4E9005EF7692C",
+            "type": "CustomVisual",
+            "items": [
+                {
+                    "name": "timelineChartC64480B95C62BCE586D4E9005EF7692C.pbiviz.json",
+                    "path": "timelineChartC64480B95C62BCE586D4E9005EF7692C.pbiviz.json",
+                    "type": "CustomVisualMetadata"
+                }
+            ]
+        },
+        {
             "name": "RegisteredResources",
             "type": "RegisteredResources",
             "items": [

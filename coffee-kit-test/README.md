@@ -9,14 +9,15 @@
 3. 执行“刷新”。首次访问本地文件时，按 Desktop 提示配置数据源隐私级别。
 4. 在 DAX 查询视图运行本项目 `tests/check_coffee_model.dax`。14 行检查的“通过”列应全部为 True；运行前清除外部筛选。
 
-五个原始 `.pbiviz` 包位于 `components/`，四套主题位于 `themes/`。设计版已嵌入这五个现有组件并绑定字段，没有修改组件源码或重新打包。模型已经刷新时通常无需再次刷新；若打开后没有数据，再执行上述刷新步骤。
+六个原始 `.pbiviz` 包位于 `components/`（含 milestones 时间轴 timeline-chart），四套主题位于 `themes/`。设计版已嵌入这六个组件并绑定字段，没有修改组件源码或重新打包。模型已经刷新时通常无需再次刷新；若打开后没有数据，再执行上述刷新步骤。
 
 ## 设计版报表
 
-`CoffeeKitDesign.Report/` 包含两页，均固定为 2025 年，使用燕麦拿铁配色与 1440 × 1100 画布：
+`CoffeeKitDesign.Report/` 包含三页，使用燕麦拿铁配色与 1440 × 1100 画布；前两页固定为 2025 年，第三页时间轴跨 2024–2025：
 
 - **01 经营概览**：销售额、杯数、年度完成率和同比指标；每日销售日历热力图、门店年度目标子弹图、产品贡献帕累托图；提供区域和门店筛选器。
 - **02 产品表现**：销售额、杯数、平均杯价和营业门店数；产品月度排名变化图、产品图片卡片；提供品类和门店筛选器。
+- **03 大事记**：里程碑时间轴（timeline-chart），列出 14 件虚构咖啡店大事；提供年份和类别筛选器。
 
 概览页的日历和产品选择不会改变年度 KPI 与门店目标图，以保护年度目标口径。产品页的排名图与图片卡片互相筛选。图片卡片支持滚动浏览其余产品。
 
@@ -58,7 +59,7 @@ powerbi-report-author validate 'CoffeeKitDesign.Report'
 
 校验脚本已随项目携带，从项目根目录运行 `python tests/check_coffee_source.py`，只需 `jsonschema`（当前为 4.17.3），其余依赖全部为标准库。结果写入 `validation/source-results.json`；53 项检查覆盖 CSV 粒度、空值、关系键、图片内容、价格对账、汇总金额、PBIP/PBIR JSON Schema、MCP 元数据、组件包完整性和 `data/` 与源快照的一致性。
 
-`data/` 的原始快照没有随项目携带，改为在 `validation/source-hashes.json` 记录快照提交 `7e1f70d…` 与五个 CSV 的 SHA-256，脚本据此校验数据未被改动。
+`data/` 的原始快照没有随项目携带，改为在 `validation/source-hashes.json` 记录快照提交 `7e1f70d…` 与六个 CSV 的 SHA-256，脚本据此校验数据未被改动。
 
 JSON Schema 校验有两处已记录在 `schemaRelaxations` 的放宽，只针对 `$schema` 声明字段，其余结构规则保持严格：
 

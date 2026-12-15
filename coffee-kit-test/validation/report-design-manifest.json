@@ -1,5 +1,5 @@
 {
-    "backup": "C:\\Users\\Neo\\AI_Project\\dataset\\output\\backups\\coffee-report-before-design-20261110T101444Z.zip",
+    "backup": "/workspace/data/output/backups/coffee-report-before-design-20261215T090443Z.zip",
     "componentPackages": {
         "bullet-chart": {
             "guid": "bulletChartC2F42D2940444270A9C92188FCA9099A",
@@ -20,6 +20,10 @@
         "pareto-chart": {
             "guid": "paretoChart813ED81E08E042B89F080945475ACCF5",
             "sha256": "4048730c48acaa3129c191fc00c8b65eff6417a62926b5647f1d859a63ac87cb"
+        },
+        "timeline-chart": {
+            "guid": "timelineChartC64480B95C62BCE586D4E9005EF7692C",
+            "sha256": "70c1f395afcfd0719bd2df51f284891b46c0b0ec402e5e408a0b75719b43e140"
         }
     },
     "pages": [
@@ -32,8 +36,24 @@
             "name": "5f139ca5b521f2b45b76",
             "displayName": "02 产品表现",
             "visualCount": 9
+        },
+        {
+            "name": "6ed68c4535807ea22a61",
+            "displayName": "03 大事记",
+            "visualCount": 7
         }
     ],
-    "modelModified": false,
-    "componentSourceModified": false
+    "modelModified": true,
+    "componentSourceModified": false,
+    "modelChanges": [
+        "新增 大事记 表（14 行，来源 powerbi-kit sample-data/大事记.csv）",
+        "新增关系 大事_日期、大事_门店",
+        "新增度测 事件数"
+    ],
+    "timelineSample": {
+        "page": "03 大事记",
+        "visual": "timelineChartC64480B95C62BCE586D4E9005EF7692C",
+        "component": "timeline-chart.pbiviz",
+        "sha256": "70c1f395afcfd0719bd2df51f284891b46c0b0ec402e5e408a0b75719b43e140"
+    }
 }

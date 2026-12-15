@@ -2,7 +2,8 @@
     "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
     "pageOrder": [
         "ComponentTest",
-        "5f139ca5b521f2b45b76"
+        "5f139ca5b521f2b45b76",
+        "6ed68c4535807ea22a61"
     ],
     "activePageName": "ComponentTest"
 }

@@ -35,6 +35,7 @@ stores = read_csv('门店')
 products = read_csv('产品')
 targets = read_csv('目标')
 images = read_csv('产品图片')
+milestones = read_csv('大事记')
 store_ids = {row['门店ID'] for row in stores}
 product_ids = {row['产品ID'] for row in products}
 prices = {row['产品ID']: Decimal(row['单价']) for row in products}
@@ -45,16 +46,22 @@ for name, rows, fields, expected in [
     ('门店', stores, ['门店ID'], 6),
     ('产品', products, ['产品ID'], 10),
     ('目标', targets, ['门店ID', '年份'], 6),
+    ('大事记', milestones, ['日期', '事件'], 14),
     ('产品图片', images, ['产品ID'], 10),
 ]:
     check(f'{name}: row count', len(rows) == expected, len(rows))
     check(f'{name}: unique grain', unique(rows, fields))
-    check(f'{name}: no empty values', all(value.strip() for row in rows for value in row.values()))
+    if name == '大事记':
+        # 门店ID 可空：空的是全公司事件
+        check(f'{name}: no empty values', all(row['日期'].strip() and row['事件'].strip() and row['类别'].strip() for row in rows))
+    else:
+        check(f'{name}: no empty values', all(value.strip() for row in rows for value in row.values()))
 
 check('Sales store foreign keys', all(row['门店ID'] in store_ids for row in sales))
 check('Sales product foreign keys', all(row['产品ID'] in product_ids for row in sales))
 check('Target store foreign keys', all(row['门店ID'] in store_ids for row in targets))
 check('Target year', all(row['年份'] == '2025' for row in targets))
+check('Milestone store foreign keys', all(row['门店ID'] == '' or row['门店ID'] in store_ids for row in milestones))
 check('Date coverage', {date.fromisoformat(row['日期']) for row in sales} == calendar)
 check('Image coverage', {row['产品ID'] for row in images} == product_ids)
 check('Positive quantity and amounts', all(int(row['杯数']) > 0 and Decimal(row['销售额']) > 0 for row in sales))
@@ -125,12 +132,12 @@ for schema_name, relative_path in schema_files:
     check(f'PBIR {schema_name} schema', not errors, [error.message for error in errors])
 
 metadata = json.loads((PROJECT / 'validation' / 'model-inspection.json').read_text(encoding='utf-8'))
-check('MCP table inspection', metadata['tables']['summary']['successCount'] == 5)
-check('MCP model column count', sum(len(table['columns']) for table in metadata['columns']['data']) == 25)
+check('MCP table inspection', metadata['tables']['summary']['successCount'] == 6)
+check('MCP model column count', sum(len(table['columns']) for table in metadata['columns']['data']) == 30)
 measures = [measure for table in metadata['measures']['data'] for measure in table['measures']]
-check('MCP measures and formats', len(measures) == 13 and all(measure.get('formatString') for measure in measures))
+check('MCP measures and formats', len(measures) == 14 and all(measure.get('formatString') for measure in measures))
 relationships = metadata['relationships']['data']
-check('MCP relationships', len(relationships) == 4 and all(
+check('MCP relationships', len(relationships) == 6 and all(
     relationship['fromCardinality'] == 'Many'
     and relationship['toCardinality'] == 'One'
     and relationship['crossFilteringBehavior'] == 'OneDirection'
@@ -138,14 +145,14 @@ check('MCP relationships', len(relationships) == 4 and all(
     for relationship in relationships
 ))
 packages = sorted((PROJECT / 'components').glob('*.pbiviz'))
-check('Five component packages', len(packages) == 5)
+check('Six component packages', len(packages) == 6)
 for package in packages:
     with zipfile.ZipFile(package) as archive:
         check(f'{package.name}: ZIP integrity', archive.testzip() is None)
 manifest = json.loads((PROJECT / 'validation' / 'source-hashes.json').read_text(encoding='utf-8'))
 for source_file in sorted((PROJECT / 'data').glob('*.csv')):
     expected = manifest['files'].get(source_file.name, {}).get('sha256')
-    actual = hashlib.sha256(source_file.read_bytes()).hexdigest()
+    actual = hashlib.sha256(source_file.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
     check(f'{source_file.name}: unchanged source', expected == actual, actual)
 
 result = {

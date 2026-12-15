@@ -1,10 +1,10 @@
 {
     "tables": {
-        "message": "Processed 5 table(s): 5 succeeded, 0 failed",
+        "message": "Processed 6 table(s): 6 succeeded, 0 failed",
         "operation": "Get",
         "summary": {
-            "totalItems": 5,
-            "successCount": 5,
+            "totalItems": 6,
+            "successCount": 6,
             "failureCount": 0,
             "executionTime": "00:00:00.0076212"
         },
@@ -274,12 +274,64 @@
                     "extendedProperties": []
                 },
                 "warnings": []
+            },
+            {
+                "message": "Successfully retrieved table '大事记'",
+                "index": 5,
+                "itemIdentifier": "大事记",
+                "data": {
+                    "mode": "import",
+                    "columns": [
+                        "日期",
+                        "门店ID",
+                        "事件",
+                        "类别",
+                        "说明"
+                    ],
+                    "measures": [
+                        "事件数"
+                    ],
+                    "hierarchies": [],
+                    "name": "大事记",
+                    "dataCategory": "",
+                    "description": "粒度：一行一件大事（日期 × 事件）；门店ID 为空的是全公司事件。",
+                    "isHidden": false,
+                    "showAsVariationsOnly": false,
+                    "isPrivate": false,
+                    "alternateSourcePrecedence": 0,
+                    "excludeFromModelRefresh": false,
+                    "directLakeIndexingBehavior": "Default",
+                    "excludeFromAutomaticAggregations": false,
+                    "lineageTag": "8f2c5b1d-6a4e-4f3b-9c2a-7d1e5f0b3a6c",
+                    "sourceLineageTag": "",
+                    "systemManaged": false,
+                    "annotations": [],
+                    "extendedProperties": [],
+                    "partitionDetails": [
+                        {
+                            "modifiedTime": "0001-01-01T00:00:00",
+                            "state": "NoData",
+                            "dataView": "Default",
+                            "errorMessage": "",
+                            "name": "大事记",
+                            "tableName": "大事记",
+                            "description": "",
+                            "annotations": [],
+                            "extendedProperties": [],
+                            "sourceType": "M",
+                            "mode": "Import",
+                            "expression": "let\n    Source = Csv.Document(File.Contents(SourceFolder & \"\\\\大事记.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Headers, {{\"日期\", type date}, {\"门店ID\", type text}, {\"事件\", type text}, {\"类别\", type text}, {\"说明\", type text}}, \"en-US\")\nin\n    Typed",
+                            "attributes": ""
+                        }
+                    ]
+                },
+                "warnings": []
             }
         ],
         "warnings": []
     },
     "measures": {
-        "message": "Found 13 measures across 3 tables",
+        "message": "Found 14 measures across 4 tables",
         "operation": "List",
         "data": [
             {
@@ -374,11 +426,22 @@
                         "description": "年度销售额÷年度目标；目标不适用或为零时为空。"
                     }
                 ]
+            },
+            {
+                "tableName": "大事记",
+                "measures": [
+                    {
+                        "displayFolder": "大事记",
+                        "formatString": "#,##0",
+                        "name": "事件数",
+                        "description": "事件数量"
+                    }
+                ]
             }
         ]
     },
     "relationships": {
-        "message": "Found 4 relationships",
+        "message": "Found 6 relationships",
         "operation": "LIST",
         "data": [
             {
@@ -424,11 +487,33 @@
                 "fromCardinality": "Many",
                 "toCardinality": "One",
                 "name": "目标_门店"
+            },
+            {
+                "fromTable": "大事记",
+                "fromColumn": "日期",
+                "toTable": "日期",
+                "toColumn": "日期",
+                "isActive": true,
+                "crossFilteringBehavior": "OneDirection",
+                "fromCardinality": "Many",
+                "toCardinality": "One",
+                "name": "大事_日期"
+            },
+            {
+                "fromTable": "大事记",
+                "fromColumn": "门店ID",
+                "toTable": "门店",
+                "toColumn": "门店ID",
+                "isActive": true,
+                "crossFilteringBehavior": "OneDirection",
+                "fromCardinality": "Many",
+                "toCardinality": "One",
+                "name": "大事_门店"
             }
         ]
     },
     "columns": {
-        "message": "Found 25 columns across 5 tables",
+        "message": "Found 30 columns across 6 tables",
         "operation": "List",
         "data": [
             {
@@ -670,6 +755,41 @@
                         "fullTextIndexingBehavior": "Off",
                         "name": "星期序号",
                         "description": "星期一为 1，星期日为 7"
+                    }
+                ]
+            },
+            {
+                "tableName": "大事记",
+                "columns": [
+                    {
+                        "dataType": "DateTime",
+                        "summarizeBy": "None",
+                        "name": "日期",
+                        "description": "事件发生日期"
+                    },
+                    {
+                        "dataType": "String",
+                        "summarizeBy": "None",
+                        "name": "门店ID",
+                        "description": "关联门店；空表示全公司事件"
+                    },
+                    {
+                        "dataType": "String",
+                        "summarizeBy": "None",
+                        "name": "事件",
+                        "description": "事件名称，一行显示在卡片标题"
+                    },
+                    {
+                        "dataType": "String",
+                        "summarizeBy": "None",
+                        "name": "类别",
+                        "description": "事件类别，决定颜色与图例"
+                    },
+                    {
+                        "dataType": "String",
+                        "summarizeBy": "None",
+                        "name": "说明",
+                        "description": "一句话说明，可选"
                     }
                 ]
             }

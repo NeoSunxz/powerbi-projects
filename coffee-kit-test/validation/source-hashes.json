@@ -1,29 +1,33 @@
 {
-    "snapshot":  {
-                     "source":  "powerbi-kit/reviews/powerbi-kit/sample-data",
-                     "commit":  "7e1f70d9f1a6bbfc61338b31bcab6618473cfcca",
-                     "note":  "虚构咖啡店样例数据快照；data/ 下的 CSV 应与其逐字节一致"
-                 },
-    "files":  {
-                  "产品.csv":  {
-                                 "sha256":  "7001c91b3e971f7e80e9647e7b67a6baf7de7b889a4501ba819300cace53256c",
-                                 "bytes":  281
-                             },
-                  "产品图片.csv":  {
-                                   "sha256":  "3f8cfcd3ab6b5ea262d5d4b6aa4bfd9416aba15b9ecb519508351a3433ab515e",
-                                   "bytes":  150610
-                               },
-                  "门店.csv":  {
-                                 "sha256":  "a378bea237181256854ef01e7177bb09b726f2ad6127ac4f8120efa528b6a4ec",
-                                 "bytes":  250
-                             },
-                  "目标.csv":  {
-                                 "sha256":  "ef03c9e7a24cf1528eacbce9c183fb0161ef9e334787ff62b9a8369817edf09a",
-                                 "bytes":  131
-                             },
-                  "销售明细.csv":  {
-                                   "sha256":  "434cc98c43f233ec65706201bbf4cd057c109dfeb532f77ef4fb58e12f8073eb",
-                                   "bytes":  988359
-                               }
-              }
+    "snapshot": {
+        "source": "powerbi-kit/reviews/powerbi-kit/sample-data",
+        "commit": "7e1f70d9f1a6bbfc61338b31bcab6618473cfcca",
+        "note": "虚构咖啡店样例数据快照；data/ 下的 CSV 按 LF 归一化后与其逐字节一致（Windows 检出 CRLF 也能通过）"
+    },
+    "files": {
+        "产品.csv": {
+            "sha256": "800756230a9821316126165e22c4df66c4cdd29a0d5b964660ce53437dea6932",
+            "bytes": 270
+        },
+        "产品图片.csv": {
+            "sha256": "4f8112bf06a983d4492025dbd5cab4b5444a70de55eb0391c64ef801c92a63f6",
+            "bytes": 150599
+        },
+        "门店.csv": {
+            "sha256": "b09908a2293b44bf964533b96a9fe6d8f3229020a40af189f5f0e3f83241d6ac",
+            "bytes": 243
+        },
+        "目标.csv": {
+            "sha256": "ef03c9e7a24cf1528eacbce9c183fb0161ef9e334787ff62b9a8369817edf09a",
+            "bytes": 131
+        },
+        "销售明细.csv": {
+            "sha256": "9d7f5a96c9fa92d06b9de8c8210a3089781bee47cb9ba1b326ad2ea2e8597de4",
+            "bytes": 949678
+        },
+        "大事记.csv": {
+            "sha256": "cac7b550a90ffdab4d9ae9b805b10d4f50a6f08b11f02326f40d2481db8b0572",
+            "bytes": 1005
+        }
+    }
 }

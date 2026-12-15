@@ -14,3 +14,11 @@ relationship 目标_门店
 	fromColumn: 目标.门店ID
 	toColumn: 门店.门店ID
 
+
+relationship 大事_日期
+	fromColumn: 大事记.日期
+	toColumn: 日期.日期
+
+relationship 大事_门店
+	fromColumn: 大事记.门店ID
+	toColumn: 门店.门店ID
