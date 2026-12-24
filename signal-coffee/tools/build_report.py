@@ -113,7 +113,9 @@ class Page:
             "displayOption": "FitToPage", "height": 1080, "width": 1920})
 
 
-LABELS = {"labels": props(show=True, labelDisplayUnits=1.0)}
+SMALL = {"categoryAxis": props(fontSize=12.0), "legend": props(fontSize=12.0)}  # 默认 9 号，在 1920 画布上偏小
+# 柱子上已经标了数，就不再放数值轴和网格线
+LABELS = {**SMALL, "labels": props(show=True, labelDisplayUnits=1.0, fontSize=12.0), "valueAxis": props(show=False, gridlineShow=False)}
 Y25, Y24 = mea(S, "2025 销售额"), mea(S, "2024 销售额")
 
 
@@ -218,12 +220,13 @@ def main():
     a.head("咖啡店 2025 经营总览", "6 家门店 · 10 款产品 · 金额单位：元 · 虚构示例数据")
     a.add("kpi", "cardVisual", (G, 120, 1888, 150), {"Data": [Y25, mea(S, "同比增长"), mea(D, "完成率"), mea(S, "2025 杯数"), mea(S, "2025 杯均价")]},
           objects={"value": props("default", fontSize=36.0, labelDisplayUnits=1.0), "label": props("default", fontSize=14.0)})
-    a.add("calendar", V["calendar-heatmap"], (G, 286, 1180, 380), {"date": [col(T, "Date")], "value": [Y25]},
+    a.add("calendar", V["calendar-heatmap"], (G, 286, 1180, 310), {"date": [col(T, "Date")], "value": [Y25]},
           "每天卖了多少", "一格一天，越亮卖得越多")
-    a.add("category", "clusteredBarChart", (1212, 286, 692, 380), {"Category": [col(P, "品类")], "Y": [Y25]},
+    a.add("category", "clusteredBarChart", (1212, 286, 692, 310), {"Category": [col(P, "品类")], "Y": [Y25]},
           "哪个品类卖得多", "2025 年销售额", LABELS, Y25)
-    a.add("trend", "lineChart", (G, 682, 1180, 382), {"Category": [col(T, "月份")], "Y": [Y25, Y24]}, "每月销售额", "2025 年和 2024 年对比")
-    a.add("store", "clusteredBarChart", (1212, 682, 692, 382), {"Category": [col(M, "门店")], "Y": [Y25]},
+    a.add("trend", "lineChart", (G, 612, 1180, 452), {"Category": [col(T, "月份")], "Y": [Y25, Y24]}, "每月销售额", "2025 年和 2024 年对比，单位：元",
+          {**SMALL, "valueAxis": props(fontSize=12.0, labelDisplayUnits=1.0)})
+    a.add("store", "clusteredBarChart", (1212, 612, 692, 452), {"Category": [col(M, "门店")], "Y": [Y25]},
           "哪家店卖得多", "2025 年销售额", LABELS, Y25)
     a.save()
 
@@ -233,9 +236,9 @@ def main():
           "实际和目标", "竖线是目标")
     b.add("dumbbell", V["dumbbell"], (968, 120, 936, 460), {"category": [col(M, "门店")], "start": [Y24], "end": [Y25]},
           "2024 到 2025", "两个点的距离就是涨跌")
-    b.add("table", "tableEx", (G, 596, 1180, 468), {"Values": [col(M, "门店"), col(M, "区域"), col(M, "门店类型"), Y25, mea(D, "目标总额"), mea(D, "完成率"), mea(S, "同比增长"), mea(S, "2025 杯均价")]},
-          "门店明细", objects={"grid": props(textSize=15.0, rowPadding=8.0), "values": props(wordWrap=False), "columnHeaders": props(wordWrap=False)}, sort=Y25)
-    b.add("region", "clusteredColumnChart", (1212, 596, 692, 468), {"Category": [col(M, "区域")], "Y": [Y24, Y25]}, "三个区域的两年对比", "销售额", LABELS)
+    b.add("table", "tableEx", (G, 596, 936, 468), {"Values": [col(M, "门店"), col(M, "区域"), col(M, "门店类型"), Y25, mea(D, "目标总额"), mea(D, "完成率"), mea(S, "同比增长"), mea(S, "2025 杯均价")]},
+          "门店明细", objects={"grid": props(textSize=17.0, rowPadding=8.0), "values": props(wordWrap=False), "columnHeaders": props(wordWrap=False)}, sort=Y25)
+    b.add("region", "clusteredColumnChart", (968, 596, 936, 468), {"Category": [col(M, "区域")], "Y": [Y25, Y24]}, "三个区域的两年对比", "2025 年和 2024 年销售额", LABELS)
     b.save()
 
     c = Page("product", "产品排名")
@@ -250,7 +253,7 @@ def main():
     d = Page("growth", "增长来源")
     d.head("比去年多卖的钱从哪来", "从 2024 年到 2025 年，按门店、产品、月份拆开看")
     d.add("wf-store", "waterfallChart", (G, 120, 1888, 460), {"Category": [col(T, "年份")], "Y": [mea(S, "总销售额")], "Breakdown": [col(M, "门店")]},
-          "按门店拆", "两头是两年的销售额，中间是每家店多卖或少卖的", {"breakdown": props(maxBreakdowns=6), **LABELS})
+          "按门店拆", "两头是两年的销售额，中间是每家店多卖或少卖的；纵轴不从 0 开始，只看增减，别比两头柱子的高矮", {"breakdown": props(maxBreakdowns=6), **LABELS})
     d.add("up-product", "clusteredBarChart", (G, 596, 936, 468), {"Category": [col(P, "产品")], "Y": [mea(S, "增长额")]},
           "按产品拆", "2025 年比 2024 年多卖的金额", LABELS, mea(S, "增长额"))
     d.add("up-month", "clusteredColumnChart", (968, 596, 936, 468), {"Category": [col(T, "月份")], "Y": [mea(S, "增长额")]},

@@ -3,9 +3,9 @@
   "name": "3117bb9945067dff97d9",
   "position": {
     "x": 16,
-    "y": 682,
+    "y": 612,
     "z": 8000,
-    "height": 382,
+    "height": 452,
     "width": 1180,
     "tabOrder": 8000
   },
@@ -65,6 +65,54 @@
         }
       }
     },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -106,7 +154,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'2025 年和 2024 年对比'"
+                  "Value": "'2025 年和 2024 年对比，单位：元'"
                 }
               }
             },

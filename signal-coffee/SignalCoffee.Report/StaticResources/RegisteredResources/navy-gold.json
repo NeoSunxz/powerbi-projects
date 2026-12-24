@@ -3,16 +3,19 @@
   "dataColors": [
     "#CBAC77",
     "#99A3B3",
-    "#E2DCD0",
+    "#D0806E",
     "#7E97DB",
-    "#B08840",
-    "#6FA8A0"
+    "#6FA8A0",
+    "#E2DCD0"
   ],
   "foreground": "#E2DCD0",
   "secondLevelElements": "#8A96A8",
   "background": "#232F55",
   "backgroundLight": "#2B375E",
   "backgroundNeutral": "#2E3D5C",
+  "foregroundNeutralTertiary": "#6B7B94",
+  "shapeStroke": "#3A4870",
+  "disabledText": "#6B7B94",
   "tableAccent": "#CBAC77",
   "good": "#6FA8A0",
   "neutral": "#99A3B3",
@@ -54,6 +57,81 @@
         "outspace": [
           {
             "color": {
+              "solid": {
+                "color": "#1C2644"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspacePane": [
+          {
+            "backgroundColor": {
+              "solid": {
+                "color": "#1C2644"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#E2DCD0"
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": "#2E3D5C"
+              }
+            },
+            "inputBoxColor": {
+              "solid": {
+                "color": "#232F55"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "filterCard": [
+          {
+            "$id": "Applied",
+            "backgroundColor": {
+              "solid": {
+                "color": "#232F55"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#E2DCD0"
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": "#2E3D5C"
+              }
+            },
+            "inputBoxColor": {
+              "solid": {
+                "color": "#1C2644"
+              }
+            },
+            "transparency": 0
+          },
+          {
+            "$id": "Available",
+            "backgroundColor": {
+              "solid": {
+                "color": "#232F55"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#E2DCD0"
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": "#2E3D5C"
+              }
+            },
+            "inputBoxColor": {
               "solid": {
                 "color": "#1C2644"
               }
@@ -104,6 +182,24 @@
               }
             },
             "radius": 8
+          }
+        ],
+        "categoryAxis": [
+          {
+            "gridlineColor": {
+              "solid": {
+                "color": "#35426B"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "gridlineColor": {
+              "solid": {
+                "color": "#35426B"
+              }
+            }
           }
         ]
       }
@@ -198,6 +294,53 @@
               }
             },
             "weight": 1
+          }
+        ]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "outline": [
+          {
+            "$id": "default",
+            "show": true,
+            "lineColor": {
+              "solid": {
+                "color": "#2E3D5C"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "divider": [
+          {
+            "dividerColor": {
+              "solid": {
+                "color": "#2E3D5C"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "dropdown": [
+          {
+            "borderColor": {
+              "solid": {
+                "color": "#4E5A6E"
+              }
+            }
+          }
+        ],
+        "general": [
+          {
+            "outlineColor": {
+              "solid": {
+                "color": "#4E5A6E"
+              }
+            }
           }
         ]
       }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "7ec5ea7bbcb6aef29f14",
   "position": {
-    "x": 1212,
+    "x": 968,
     "y": 596,
     "z": 8000,
     "height": 468,
-    "width": 692,
+    "width": 936,
     "tabOrder": 8000
   },
   "visual": {
@@ -41,11 +41,11 @@
                       "Entity": "销售明细"
                     }
                   },
-                  "Property": "2024 销售额"
+                  "Property": "2025 销售额"
                 }
               },
-              "queryRef": "销售明细.2024 销售额",
-              "nativeQueryRef": "2024 销售额"
+              "queryRef": "销售明细.2025 销售额",
+              "nativeQueryRef": "2025 销售额"
             },
             {
               "field": {
@@ -55,17 +55,43 @@
                       "Entity": "销售明细"
                     }
                   },
-                  "Property": "2025 销售额"
+                  "Property": "2024 销售额"
                 }
               },
-              "queryRef": "销售明细.2025 销售额",
-              "nativeQueryRef": "2025 销售额"
+              "queryRef": "销售明细.2024 销售额",
+              "nativeQueryRef": "2024 销售额"
             }
           ]
         }
       }
     },
     "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {
@@ -80,6 +106,33 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -128,7 +181,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'销售额'"
+                  "Value": "'2025 年和 2024 年销售额'"
                 }
               }
             },
