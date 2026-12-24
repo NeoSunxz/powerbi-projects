@@ -1,0 +1,38 @@
+/// 目标：各门店 2025 年的销售目标
+table 目标
+
+	/// 目标销售额合计（元）
+	measure 目标总额 = SUM ( '目标'[目标销售额] )
+		formatString: #,##0
+
+	/// 2025 年完成率 = 2025 销售额 ÷ 目标
+	measure 完成率 = DIVIDE ( [2025 销售额], [目标总额] )
+		formatString: 0.0%
+
+	column 门店ID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: 门店ID
+
+	column 年份
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: 年份
+
+	column 目标销售额
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		summarizeBy: sum
+		sourceColumn: 目标销售额
+
+	partition 目标 = m
+		mode: import
+		source =
+				let
+				    源 = 读取CSV("目标.csv"),
+				    类型 = Table.TransformColumnTypes(源, {{"门店ID", type text}, {"年份", Int64.Type}, {"目标销售额", Int64.Type}})
+				in
+				    类型

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "b68f17595e7aca6abf5c",
+  "position": {
+    "x": 968,
+    "y": 120,
+    "z": 6000,
+    "height": 460,
+    "width": 936,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "dumbbellAF5BF8303B264491A5F51F24C19E093F",
+    "query": {
+      "queryState": {
+        "category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "门店"
+                    }
+                  },
+                  "Property": "门店"
+                }
+              },
+              "queryRef": "门店.门店",
+              "nativeQueryRef": "门店"
+            }
+          ]
+        },
+        "start": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "销售明细"
+                    }
+                  },
+                  "Property": "2024 销售额"
+                }
+              },
+              "queryRef": "销售明细.2024 销售额",
+              "nativeQueryRef": "2024 销售额"
+            }
+          ]
+        },
+        "end": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "销售明细"
+                    }
+                  },
+                  "Property": "2025 销售额"
+                }
+              },
+              "queryRef": "销售明细.2025 销售额",
+              "nativeQueryRef": "2025 销售额"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2024 到 2025'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'两个点的距离就是涨跌'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

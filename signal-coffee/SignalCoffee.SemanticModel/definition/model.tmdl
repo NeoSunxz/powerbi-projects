@@ -1,0 +1,11 @@
+model Model
+	culture: zh-CN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: zh-CN
+
+ref table 销售明细
+ref table 门店
+ref table 产品
+ref table 目标
+ref table 日期

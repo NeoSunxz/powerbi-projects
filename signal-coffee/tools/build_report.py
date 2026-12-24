@@ -1,0 +1,220 @@
+"""生成「咖啡店经营看板 · 深蓝鎏金」：4 页，1920×1080。
+模型用 coffee-dashboard 的（数据从 GitHub 读，谁下载都能刷新），多加几个增长用的度量值。
+图上不写任何颜色和字体，全部跟主题走：换一个主题 JSON，整份报表一起换。
+
+用法：python3 signal-coffee/tools/build_report.py
+      powerbi-report-author validate signal-coffee/SignalCoffee.Report
+在 Desktop 里手动改过以后，以 Desktop 保存的为准，别再跑这个脚本覆盖。"""
+import hashlib
+import json
+import shutil
+import uuid
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT.parent / "coffee-dashboard"
+KIT = ROOT.parents[1] / "powerbi-kit"
+REPORT, MODEL = ROOT / "SignalCoffee.Report", ROOT / "SignalCoffee.SemanticModel"
+THEME = "navy-gold.json"
+SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/"
+S, D, M, P, T = "销售明细", "目标", "门店", "产品", "日期"
+G = 16  # 间距
+
+
+def dump(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def lit(v):
+    if isinstance(v, bool):
+        v = str(v).lower()
+    elif isinstance(v, int):
+        v = f"{v}L"
+    elif isinstance(v, float):
+        v = f"{v:g}D"
+    else:
+        v = "'" + v.replace("'", "''") + "'"
+    return {"expr": {"Literal": {"Value": v}}}
+
+
+def props(sel=None, **kw):
+    e = {"properties": {k: lit(v) for k, v in kw.items()}}
+    if sel:
+        e["selector"] = {"id": sel}
+    return [e]
+
+
+def field(kind, table, name):
+    return {"field": {kind: {"Expression": {"SourceRef": {"Entity": table}}, "Property": name}},
+            "queryRef": f"{table}.{name}", "nativeQueryRef": name}
+
+
+def col(t, c):
+    return field("Column", t, c)
+
+
+def mea(t, m):
+    return field("Measure", t, m)
+
+
+class Page:
+    def __init__(self, key, name):
+        self.id, self.name, self.n = hashlib.md5(key.encode()).hexdigest()[:20], name, 0
+
+    def add(self, key, vtype, box, roles=None, title=None, sub=None, objects=None, sort=None, frame=None):
+        x, y, w, h = box
+        self.n += 1
+        v = {"visualType": vtype}
+        if roles:
+            v["query"] = {"queryState": {r: {"projections": p} for r, p in roles.items()}}
+        if sort:
+            v["query"]["sortDefinition"] = {"sort": [{"field": sort["field"], "direction": "Descending"}], "isDefaultSort": True}
+        if objects:
+            v["objects"] = objects
+        box_objs = dict(frame or {})
+        if title:
+            box_objs["title"] = props(show=True, text=title, fontSize=16.0) if "title" not in box_objs else box_objs["title"]
+        if sub and "subTitle" not in box_objs:
+            box_objs["subTitle"] = props(show=True, text=sub, fontSize=12.0)
+        if box_objs:
+            v["visualContainerObjects"] = box_objs
+        name = hashlib.md5(f"{self.id}/{key}".encode()).hexdigest()[:20]
+        dump(REPORT / "definition/pages" / self.id / "visuals" / name / "visual.json", {
+            "$schema": SCHEMA + "visualContainer/2.9.0/schema.json", "name": name,
+            "position": {"x": x, "y": y, "z": 1000 * self.n, "height": h, "width": w, "tabOrder": 1000 * self.n}, "visual": v})
+
+    def head(self, title, sub):
+        """页头：标题（用文本框的外框标题，颜色字体跟主题走）+ 页面导航 + 区域、门店下拉"""
+        bare = {"background": props(show=False), "border": props(show=False)}
+        self.add("title", "textbox", (G, G, 700, 88),
+                 objects={"general": [{"properties": {"paragraphs": [{"textRuns": [{"value": ""}]}]}}]},
+                 frame={**bare, "title": props(show=True, text=title, fontSize=26.0), "subTitle": props(show=True, text=sub, fontSize=13.0)})
+        self.add("nav", "pageNavigator", (732, 36, 668, 48), frame=bare,
+                 objects={"layout": props(cellPadding=8), "shape": props(tileShape="rectangleRounded", roundEdge=10),
+                          "text": props("default", fontSize=13.0)})
+        for i, c in enumerate(("区域", "门店")):
+            self.add("slicer-" + c, "slicer", (1416 + i * 252, 20, 236, 80), {"Values": [col(M, c)]},
+                     objects={"data": props(mode="Dropdown"), "header": props(show=True, text=c)})
+
+    def save(self):
+        dump(REPORT / "definition/pages" / self.id / "page.json", {
+            "$schema": SCHEMA + "page/2.1.0/schema.json", "name": self.id, "displayName": self.name,
+            "displayOption": "FitToPage", "height": 1080, "width": 1920})
+
+
+LABELS = {"labels": props(show=True, labelDisplayUnits=1.0)}
+Y25, Y24 = mea(S, "2025 销售额"), mea(S, "2024 销售额")
+
+
+def model():
+    shutil.rmtree(MODEL, ignore_errors=True)
+    shutil.copytree(BASE / "Coffee.SemanticModel", MODEL, ignore=shutil.ignore_patterns(".pbi"))
+    f = MODEL / "definition/tables/销售明细.tmdl"
+    s, anchor = f.read_text(encoding="utf-8"), "\t/// 杯均价 = 销售额"
+    assert s.count(anchor) == 1
+    f.write_text(s.replace(anchor, "\t/// 2025 年比 2024 年多卖了多少（元）\n"
+                           "\tmeasure 增长额 = [2025 销售额] - [2024 销售额]\n\t\tformatString: #,##0\n\n" + anchor), encoding="utf-8")
+
+
+def skeleton(guids):
+    shutil.rmtree(REPORT, ignore_errors=True)
+    src = BASE / "Coffee.Report"
+    shutil.copytree(src / "StaticResources/SharedResources", REPORT / "StaticResources/SharedResources")
+    (REPORT / "StaticResources/RegisteredResources").mkdir(parents=True)
+    dump(REPORT / "StaticResources/RegisteredResources" / THEME, {**load(KIT / "themes" / THEME), "name": THEME})  # 名字要和文件名一致，否则主题加载不了
+    dump(REPORT / "definition/version.json", load(src / "definition/version.json"))
+    ref = load(src / "definition.pbir")
+    ref["datasetReference"]["byPath"]["path"] = "../" + MODEL.name
+    dump(REPORT / "definition.pbir", ref)
+    plat = load(src / ".platform")
+    plat["metadata"]["displayName"] = "SignalCoffee"
+    plat["config"]["logicalId"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "NeoSunxz/powerbi-projects/signal-coffee"))
+    dump(REPORT / ".platform", plat)
+    pbip = load(BASE / "Coffee.pbip")
+    pbip["artifacts"][0]["report"]["path"] = REPORT.name
+    dump(ROOT / "SignalCoffee.pbip", pbip)
+    r = load(src / "definition/report.json")
+    r["themeCollection"]["customTheme"]["name"] = THEME
+    packs = [p for p in r["resourcePackages"] if p["type"] == "SharedResources"]
+    packs.append({"name": "RegisteredResources", "type": "RegisteredResources", "items": [{"name": THEME, "path": THEME, "type": "CustomTheme"}]})
+    for g in guids:
+        packs.append({"name": g, "type": "CustomVisual", "items": [{"name": f"{g}.pbiviz.json", "path": f"{g}.pbiviz.json", "type": "CustomVisualMetadata"}]})
+    r["resourcePackages"] = packs
+    dump(REPORT / "definition/report.json", r)
+
+
+def unpack(names):
+    out = {}
+    for n in names:
+        with zipfile.ZipFile(KIT / "downloads" / f"{n}.pbiviz") as z:
+            out[n] = (json.loads(z.read("package.json"))["visual"]["guid"], {m: z.read(m) for m in z.namelist() if not m.endswith("/")})
+    return out
+
+
+def main():
+    packs = unpack(["calendar-heatmap", "bullet-chart", "dumbbell", "pareto-chart", "bump-chart"])
+    V = {n: g for n, (g, _) in packs.items()}
+    model()
+    skeleton(V.values())
+    for g, files in packs.values():
+        for m, data in files.items():
+            f = REPORT / "CustomVisuals" / g / m
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(data)
+
+    a = Page("overview", "经营总览")
+    a.head("咖啡店 2025 经营总览", "6 家门店 · 10 款产品 · 金额单位：元 · 虚构示例数据")
+    a.add("kpi", "cardVisual", (G, 120, 1888, 150), {"Data": [Y25, mea(S, "同比增长"), mea(D, "完成率"), mea(S, "2025 杯数"), mea(S, "2025 杯均价")]},
+          objects={"value": props("default", fontSize=36.0, labelDisplayUnits=1.0), "label": props("default", fontSize=14.0)})
+    a.add("calendar", V["calendar-heatmap"], (G, 286, 1180, 380), {"date": [col(T, "Date")], "value": [Y25]},
+          "每天卖了多少", "一格一天，越亮卖得越多")
+    a.add("category", "clusteredBarChart", (1212, 286, 692, 380), {"Category": [col(P, "品类")], "Y": [Y25]},
+          "哪个品类卖得多", "2025 年销售额", LABELS, Y25)
+    a.add("trend", "lineChart", (G, 682, 1180, 382), {"Category": [col(T, "月份")], "Y": [Y25, Y24]}, "每月销售额", "2025 年和 2024 年对比")
+    a.add("store", "clusteredBarChart", (1212, 682, 692, 382), {"Category": [col(M, "门店")], "Y": [Y25]},
+          "哪家店卖得多", "2025 年销售额", LABELS, Y25)
+    a.save()
+
+    b = Page("store", "门店达标")
+    b.head("哪家店完成了目标", "2025 年实际对目标，再看比去年多了多少")
+    b.add("bullet", V["bullet-chart"], (G, 120, 936, 460), {"category": [col(M, "门店")], "actual": [Y25], "target": [mea(D, "目标总额")]},
+          "实际和目标", "竖线是目标")
+    b.add("dumbbell", V["dumbbell"], (968, 120, 936, 460), {"category": [col(M, "门店")], "start": [Y24], "end": [Y25]},
+          "2024 到 2025", "两个点的距离就是涨跌")
+    b.add("table", "tableEx", (G, 596, 1180, 468), {"Values": [col(M, "门店"), col(M, "区域"), col(M, "门店类型"), Y25, mea(D, "目标总额"), mea(D, "完成率"), mea(S, "同比增长"), mea(S, "2025 杯均价")]},
+          "门店明细", objects={"grid": props(textSize=15.0, rowPadding=8.0), "values": props(wordWrap=False), "columnHeaders": props(wordWrap=False)}, sort=Y25)
+    b.add("region", "clusteredColumnChart", (1212, 596, 692, 468), {"Category": [col(M, "区域")], "Y": [Y24, Y25]}, "三个区域的两年对比", "销售额", LABELS)
+    b.save()
+
+    c = Page("product", "产品排名")
+    c.head("哪些产品在撑销售", "10 款产品的贡献、每月名次和明细")
+    c.add("pareto", V["pareto-chart"], (G, 120, 936, 460), {"category": [col(P, "产品")], "value": [Y25]}, "少数产品撑起大头", "柱子是销售额，折线是累计占比")
+    c.add("bump", V["bump-chart"], (968, 120, 936, 460), {"series": [col(P, "产品")], "time": [col(T, "月份")], "value": [Y25]}, "每个月的名次变化", "按当月销售额排名")
+    c.add("matrix", "pivotTable", (G, 596, 1888, 468), {"Rows": [col(P, "产品")], "Columns": [col(T, "月份")], "Values": [Y25]},
+          "产品 × 月份", "2025 年销售额", {"grid": props(textSize=13.0, rowPadding=4.0), "values": props(wordWrap=False), "columnHeaders": props(wordWrap=False)})
+    c.save()
+
+    d = Page("growth", "增长来源")
+    d.head("比去年多卖的钱从哪来", "从 2024 年到 2025 年，按门店、产品、月份拆开看")
+    d.add("wf-store", "waterfallChart", (G, 120, 1888, 460), {"Category": [col(T, "年份")], "Y": [mea(S, "总销售额")], "Breakdown": [col(M, "门店")]},
+          "按门店拆", "两头是两年的销售额，中间是每家店多卖或少卖的", {"breakdown": props(maxBreakdowns=6), **LABELS})
+    d.add("up-product", "clusteredBarChart", (G, 596, 936, 468), {"Category": [col(P, "产品")], "Y": [mea(S, "增长额")]},
+          "按产品拆", "2025 年比 2024 年多卖的金额", LABELS, mea(S, "增长额"))
+    d.add("up-month", "clusteredColumnChart", (968, 596, 936, 468), {"Category": [col(T, "月份")], "Y": [mea(S, "增长额")]},
+          "按月份拆", "2025 年比 2024 年同月多卖的金额", LABELS)
+    d.save()
+
+    pages = [a, b, c, d]
+    dump(REPORT / "definition/pages/pages.json", {"$schema": SCHEMA + "pagesMetadata/1.1.0/schema.json",
+                                                  "pageOrder": [p.id for p in pages], "activePageName": a.id})
+    print("ok", [(p.name, p.n) for p in pages])
+
+
+if __name__ == "__main__":
+    main()

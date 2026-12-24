@@ -1,0 +1,32 @@
+/// 门店：6 家店
+table 门店
+
+	column 门店ID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: 门店ID
+
+	column 门店
+		dataType: string
+		summarizeBy: none
+		sourceColumn: 门店
+
+	column 区域
+		dataType: string
+		summarizeBy: none
+		sourceColumn: 区域
+
+	column 门店类型
+		dataType: string
+		summarizeBy: none
+		sourceColumn: 门店类型
+
+	partition 门店 = m
+		mode: import
+		source =
+				let
+				    源 = 读取CSV("门店.csv"),
+				    类型 = Table.TransformColumnTypes(源, {{"门店ID", type text}, {"门店", type text}, {"区域", type text}, {"门店类型", type text}})
+				in
+				    类型

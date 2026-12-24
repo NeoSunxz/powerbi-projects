@@ -1,0 +1,12 @@
+/// 示例数据所在位置：默认是 powerbi-kit 在 GitHub 上的示例数据网址；打不开时改成本地文件夹，比如 D:\powerbi-projects\coffee-dashboard\data
+expression 数据源 = "https://raw.githubusercontent.com/NeoSunxz/powerbi-kit/main/sample-data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+/// 按文件名读一个示例 CSV：数据源是网址就从网上取，是文件夹就读本地文件
+expression 读取CSV =
+		(文件名 as text) as table =>
+		let
+		    内容 = if Text.StartsWith(数据源, "http") then Web.Contents(数据源 & "/" & Uri.EscapeDataString(文件名)) else File.Contents(数据源 & "\" & 文件名),
+		    表 = Csv.Document(内容, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    提升标题 = Table.PromoteHeaders(表, [PromoteAllScalars = true])
+		in
+		    提升标题
