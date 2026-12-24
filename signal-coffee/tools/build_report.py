@@ -20,6 +20,7 @@ THEME = "navy-gold.json"
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/"
 S, D, M, P, T = "销售明细", "目标", "门店", "产品", "日期"
 G = 16  # 间距
+CUSTOM = set()  # 自定义组件的 GUID：文字统一放大到 14（默认 10，在 1920 画布上偏小）
 
 
 def dump(path, value):
@@ -77,6 +78,8 @@ class Page:
             v["query"]["sortDefinition"] = {"sort": [{"field": sort["field"], "direction": "Descending"}], "isDefaultSort": True}
         if objects:
             v["objects"] = objects
+        if vtype in CUSTOM:
+            v["objects"] = {"text": props(fontSize=14.0), **(objects or {})}
         box_objs = dict(frame or {})
         if title:
             box_objs["title"] = props(show=True, text=title, fontSize=16.0) if "title" not in box_objs else box_objs["title"]
@@ -92,12 +95,12 @@ class Page:
     def head(self, title, sub):
         """页头：标题（用文本框的外框标题，颜色字体跟主题走）+ 页面导航 + 区域、门店下拉"""
         bare = {"background": props(show=False), "border": props(show=False)}
-        self.add("title", "textbox", (G, G, 700, 88),
-                 objects={"general": [{"properties": {"paragraphs": [{"textRuns": [{"value": ""}]}]}}]},
+        self.add("title", "textbox", (G, 8, 700, 108),
+                 objects={"general": [{"properties": {"paragraphs": [{"textRuns": [{"value": " ", "textStyle": {"fontSize": "1px"}}]}]}}]},
                  frame={**bare, "title": props(show=True, text=title, fontSize=26.0), "subTitle": props(show=True, text=sub, fontSize=13.0)})
         self.add("nav", "pageNavigator", (732, 36, 668, 48), frame=bare,
                  objects={"layout": props(cellPadding=8), "shape": props(tileShape="rectangleRounded", roundEdge=10),
-                          "text": props("default", fontSize=13.0)})
+                          "text": [e for st in ("default", "hover", "selected") for e in props(st, fontSize=13.0)]})
         for i, c in enumerate(("区域", "门店")):
             self.add("slicer-" + c, "slicer", (1416 + i * 252, 20, 236, 80), {"Values": [col(M, c)]},
                      objects={"data": props(mode="Dropdown"), "header": props(show=True, text=c)})
@@ -120,6 +123,19 @@ def model():
     assert s.count(anchor) == 1
     f.write_text(s.replace(anchor, "\t/// 2025 年比 2024 年多卖了多少（元）\n"
                            "\tmeasure 增长额 = [2025 销售额] - [2024 销售额]\n\t\tformatString: #,##0\n\n" + anchor), encoding="utf-8")
+
+
+    f = MODEL / "definition/tables/产品.tmdl"
+    s = f.read_text(encoding="utf-8")
+    old = '{"单价", Int64.Type}})\n\t\t\t\tin\n\t\t\t\t    类型'
+    assert s.count(old) == 1 and s.count("\tpartition 产品 = m") == 1
+    s = s.replace(old, '{"单价", Int64.Type}}),\n\t\t\t\t    图片表 = 读取CSV("产品图片.csv"),\n'
+                  '\t\t\t\t    合并 = Table.NestedJoin(类型, {"产品ID"}, 图片表, {"产品ID"}, "图", JoinKind.LeftOuter),\n'
+                  '\t\t\t\t    展开 = Table.ExpandTableColumn(合并, "图", {"图片"}),\n'
+                  '\t\t\t\t    图片类型 = Table.TransformColumnTypes(展开, {{"图片", type text}})\n\t\t\t\tin\n\t\t\t\t    图片类型')
+    s = s.replace("\tpartition 产品 = m", "\t/// 产品图片（base64），给图片卡片墙用\n\tcolumn 图片\n\t\tdataType: string\n\t\tdataCategory: ImageUrl\n"
+                  "\t\tsummarizeBy: none\n\t\tsourceColumn: 图片\n\n\tpartition 产品 = m")
+    f.write_text(s, encoding="utf-8")
 
 
 def skeleton(guids):
@@ -158,8 +174,9 @@ def unpack(names):
 
 
 def main():
-    packs = unpack(["calendar-heatmap", "bullet-chart", "dumbbell", "pareto-chart", "bump-chart"])
+    packs = unpack(["calendar-heatmap", "bullet-chart", "dumbbell", "pareto-chart", "bump-chart", "image-cards"])
     V = {n: g for n, (g, _) in packs.items()}
+    CUSTOM.update(V.values())
     model()
     skeleton(V.values())
     for g, files in packs.values():
@@ -193,11 +210,12 @@ def main():
     b.save()
 
     c = Page("product", "产品排名")
-    c.head("哪些产品在撑销售", "10 款产品的贡献、每月名次和明细")
-    c.add("pareto", V["pareto-chart"], (G, 120, 936, 460), {"category": [col(P, "产品")], "value": [Y25]}, "少数产品撑起大头", "柱子是销售额，折线是累计占比")
-    c.add("bump", V["bump-chart"], (968, 120, 936, 460), {"series": [col(P, "产品")], "time": [col(T, "月份")], "value": [Y25]}, "每个月的名次变化", "按当月销售额排名")
-    c.add("matrix", "pivotTable", (G, 596, 1888, 468), {"Rows": [col(P, "产品")], "Columns": [col(T, "月份")], "Values": [Y25]},
-          "产品 × 月份", "2025 年销售额", {"grid": props(textSize=13.0, rowPadding=4.0), "values": props(wordWrap=False), "columnHeaders": props(wordWrap=False)})
+    c.head("哪些产品在撑销售", "10 款产品的销售贡献和每月名次")
+    c.add("pareto", V["pareto-chart"], (G, 120, 936, 520), {"category": [col(P, "产品")], "value": [Y25]}, "少数产品撑起大头", "柱子是销售额，折线是累计占比")
+    c.add("bump", V["bump-chart"], (968, 120, 936, 520), {"series": [col(P, "产品")], "time": [col(T, "月份")], "value": [Y25]}, "每个月的名次变化", "按当月销售额排名")
+    c.add("cards", V["image-cards"], (G, 656, 1888, 408), {"category": [col(P, "产品")], "image": [col(P, "图片")], "subtitle": [col(P, "品类")], "value": [Y25], "value2": [mea(S, "2025 杯数")]},
+          "产品图鉴", "按 2025 年销售额排名，点一张卡片可以筛选上面两张图",
+          {"layout": props(columns=10.0, gap=14.0, radius=8.0, imageRatio="1", imageFit="cover"), "text": props(fontSize=15.0)})
     c.save()
 
     d = Page("growth", "增长来源")

@@ -23,11 +23,22 @@ table 产品
 		summarizeBy: none
 		sourceColumn: 单价
 
+	/// 产品图片（base64），给图片卡片墙用
+	column 图片
+		dataType: string
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: 图片
+
 	partition 产品 = m
 		mode: import
 		source =
 				let
 				    源 = 读取CSV("产品.csv"),
-				    类型 = Table.TransformColumnTypes(源, {{"产品ID", type text}, {"产品", type text}, {"品类", type text}, {"单价", Int64.Type}})
+				    类型 = Table.TransformColumnTypes(源, {{"产品ID", type text}, {"产品", type text}, {"品类", type text}, {"单价", Int64.Type}}),
+				    图片表 = 读取CSV("产品图片.csv"),
+				    合并 = Table.NestedJoin(类型, {"产品ID"}, 图片表, {"产品ID"}, "图", JoinKind.LeftOuter),
+				    展开 = Table.ExpandTableColumn(合并, "图", {"图片"}),
+				    图片类型 = Table.TransformColumnTypes(展开, {{"图片", type text}})
 				in
-				    类型
+				    图片类型

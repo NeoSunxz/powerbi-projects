@@ -3,9 +3,9 @@
   "name": "399a61edd4d8a18ef18b",
   "position": {
     "x": 16,
-    "y": 16,
+    "y": 8,
     "z": 1000,
-    "height": 88,
+    "height": 108,
     "width": 700,
     "tabOrder": 1000
   },
@@ -19,7 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": ""
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "1px"
+                    }
                   }
                 ]
               }
@@ -95,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'10 款产品的贡献、每月名次和明细'"
+                  "Value": "'10 款产品的销售贡献和每月名次'"
                 }
               }
             },

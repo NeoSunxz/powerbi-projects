@@ -97,6 +97,17 @@
           "type": "CustomVisualMetadata"
         }
       ]
+    },
+    {
+      "name": "imageCardsE638D425AFF44F59AD31ACEFE82FE819",
+      "type": "CustomVisual",
+      "items": [
+        {
+          "name": "imageCardsE638D425AFF44F59AD31ACEFE82FE819.pbiviz.json",
+          "path": "imageCardsE638D425AFF44F59AD31ACEFE82FE819.pbiviz.json",
+          "type": "CustomVisualMetadata"
+        }
+      ]
     }
   ],
   "settings": {

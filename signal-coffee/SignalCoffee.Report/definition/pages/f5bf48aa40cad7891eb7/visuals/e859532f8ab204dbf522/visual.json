@@ -1,19 +1,19 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "ea8f91704894d25aa43d",
+  "name": "e859532f8ab204dbf522",
   "position": {
     "x": 16,
-    "y": 596,
+    "y": 656,
     "z": 7000,
-    "height": 468,
+    "height": 408,
     "width": 1888,
     "tabOrder": 7000
   },
   "visual": {
-    "visualType": "pivotTable",
+    "visualType": "imageCardsE638D425AFF44F59AD31ACEFE82FE819",
     "query": {
       "queryState": {
-        "Rows": {
+        "category": {
           "projections": [
             {
               "field": {
@@ -31,25 +31,43 @@
             }
           ]
         },
-        "Columns": {
+        "image": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "日期"
+                      "Entity": "产品"
                     }
                   },
-                  "Property": "月份"
+                  "Property": "图片"
                 }
               },
-              "queryRef": "日期.月份",
-              "nativeQueryRef": "月份"
+              "queryRef": "产品.图片",
+              "nativeQueryRef": "图片"
             }
           ]
         },
-        "Values": {
+        "subtitle": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "产品"
+                    }
+                  },
+                  "Property": "品类"
+                }
+              },
+              "queryRef": "产品.品类",
+              "nativeQueryRef": "品类"
+            }
+          ]
+        },
+        "value": {
           "projections": [
             {
               "field": {
@@ -66,50 +84,76 @@
               "nativeQueryRef": "2025 销售额"
             }
           ]
+        },
+        "value2": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "销售明细"
+                    }
+                  },
+                  "Property": "2025 杯数"
+                }
+              },
+              "queryRef": "销售明细.2025 杯数",
+              "nativeQueryRef": "2025 杯数"
+            }
+          ]
         }
       }
     },
     "objects": {
-      "grid": [
+      "text": [
         {
           "properties": {
-            "textSize": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "layout": [
+        {
+          "properties": {
+            "columns": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             },
-            "rowPadding": {
+            "gap": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "14D"
                 }
               }
-            }
-          }
-        }
-      ],
-      "values": [
-        {
-          "properties": {
-            "wordWrap": {
+            },
+            "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "8D"
                 }
               }
-            }
-          }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {
-            "wordWrap": {
+            },
+            "imageRatio": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "'1'"
+                }
+              }
+            },
+            "imageFit": {
+              "expr": {
+                "Literal": {
+                  "Value": "'cover'"
                 }
               }
             }
@@ -131,7 +175,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'产品 × 月份'"
+                  "Value": "'产品图鉴'"
                 }
               }
             },
@@ -158,7 +202,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'2025 年销售额'"
+                  "Value": "'按 2025 年销售额排名，点一张卡片可以筛选上面两张图'"
                 }
               }
             },

@@ -5,7 +5,7 @@
     "x": 16,
     "y": 120,
     "z": 5000,
-    "height": 460,
+    "height": 520,
     "width": 936,
     "tabOrder": 5000
   },
@@ -50,6 +50,21 @@
           ]
         }
       }
+    },
+    "objects": {
+      "text": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
