@@ -10,7 +10,7 @@ NeoSun 的 Power BI 示例看板，免费下载，拿去看、拿去改都行。
 
 **[点这里下载全部文件（zip）](https://github.com/NeoSunxz/powerbi-projects/archive/refs/heads/main.zip)**，解压后按下面的表找到要看的看板。
 
-只想要配色主题：打开 [深蓝鎏金.json](signal-coffee/深蓝鎏金.json)，点右上角的下载按钮。
+只想要配色主题：在 powerbi-kit 里，打开 [navy-gold.json（深蓝鎏金）](https://github.com/NeoSunxz/powerbi-kit/blob/main/themes/navy-gold.json)，点右上角的下载按钮。
 
 ## 有哪些看板
 
@@ -28,14 +28,14 @@ NeoSun 的 Power BI 示例看板，免费下载，拿去看、拿去改都行。
 
 ## 把深蓝鎏金用到自己的报表上
 
-1. 打开自己的报表，点「设计 → 导入主题」，选 `深蓝鎏金.json`。
+1. 打开自己的报表，点「设计 → 导入主题」，选下载好的 `navy-gold.json`。
 2. 有的图没变色，多半是以前手动改过颜色：选中它，在格式面板里重置为默认值。
 
 ## 常见问题
 
 - **图显示不出来**：日历热力图、子弹图、图片卡片这些是自定义组件，没有经过微软认证，公司电脑可能会禁用。只用主题文件不受影响。
 - **解压时提示路径太长**：换一个浅一点的位置，比如直接解压到 `D:\`。
-- **想单独要某个组件或示例数据**：在 [powerbi-kit](https://github.com/NeoSunxz/powerbi-kit)。
+- **想单独要某个主题、组件或示例数据**：在 [powerbi-kit](https://github.com/NeoSunxz/powerbi-kit)。
 
 ## 来源
 
