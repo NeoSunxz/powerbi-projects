@@ -1,7 +1,5 @@
 # Power BI 二进制与本地缓存（应改用 .pbip 文本格式）
 *.pbix
-# 例外：要分享给读者的示例看板
-!signal-coffee/咖啡店看板.pbix
 *.pbit
 
 # 本地设置与缓存
