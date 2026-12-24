@@ -329,7 +329,7 @@
           {
             "borderColor": {
               "solid": {
-                "color": "#4E5A6E"
+                "color": "#74819A"
               }
             }
           }
@@ -341,6 +341,11 @@
                 "color": "#4E5A6E"
               }
             }
+          }
+        ],
+        "items": [
+          {
+            "accessibilityContrastProperties": false
           }
         ]
       }

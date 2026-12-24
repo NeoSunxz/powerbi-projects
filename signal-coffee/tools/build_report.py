@@ -223,7 +223,7 @@ def main():
     a.add("calendar", V["calendar-heatmap"], (G, 286, 1180, 310), {"date": [col(T, "Date")], "value": [Y25]},
           "每天卖了多少", "一格一天，越亮卖得越多")
     a.add("category", "clusteredBarChart", (1212, 286, 692, 310), {"Category": [col(P, "品类")], "Y": [Y25]},
-          "哪个品类卖得多", "2025 年销售额", LABELS, Y25)
+          "哪个品类卖得多", "2025 年销售额", {**LABELS, "general": props(responsive=False)}, Y25)  # 图矮，自适应会把字缩小
     a.add("trend", "lineChart", (G, 612, 1180, 452), {"Category": [col(T, "月份")], "Y": [Y25, Y24]}, "每月销售额", "2025 年和 2024 年对比，单位：元",
           {**SMALL, "valueAxis": props(fontSize=12.0, labelDisplayUnits=1.0)})
     a.add("store", "clusteredBarChart", (1212, 612, 692, 452), {"Category": [col(M, "门店")], "Y": [Y25]},
@@ -237,7 +237,7 @@ def main():
     b.add("dumbbell", V["dumbbell"], (968, 120, 936, 460), {"category": [col(M, "门店")], "start": [Y24], "end": [Y25]},
           "2024 到 2025", "两个点的距离就是涨跌")
     b.add("table", "tableEx", (G, 596, 936, 468), {"Values": [col(M, "门店"), col(M, "区域"), col(M, "门店类型"), Y25, mea(D, "目标总额"), mea(D, "完成率"), mea(S, "同比增长"), mea(S, "2025 杯均价")]},
-          "门店明细", objects={"grid": props(textSize=17.0, rowPadding=8.0), "values": props(wordWrap=False), "columnHeaders": props(wordWrap=False)}, sort=Y25)
+          "门店明细", objects={"grid": props(textSize=15.0, rowPadding=6.0), "values": props(wordWrap=False), "columnHeaders": props(wordWrap=False)}, sort=Y25)
     b.add("region", "clusteredColumnChart", (968, 596, 936, 468), {"Category": [col(M, "区域")], "Y": [Y25, Y24]}, "三个区域的两年对比", "2025 年和 2024 年销售额", LABELS)
     b.save()
 
