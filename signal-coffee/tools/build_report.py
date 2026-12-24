@@ -1,15 +1,17 @@
 """生成「咖啡店经营看板 · 深蓝鎏金」：4 页，1920×1080。
-模型用 coffee-dashboard 的（数据从 GitHub 读，谁下载都能刷新），多加几个增长用的度量值。
+模型用 coffee-dashboard 的，多加增长额度量值和产品图片；示例数据压缩后直接存在模型里，刷新不联网（国内连 GitHub 太慢）。
 图上不写任何颜色和字体，全部跟主题走：换一个主题 JSON，整份报表一起换。
 
 用法：python3 signal-coffee/tools/build_report.py
       powerbi-report-author validate signal-coffee/SignalCoffee.Report
 在 Desktop 里手动改过以后，以 Desktop 保存的为准，别再跑这个脚本覆盖。"""
+import base64
 import hashlib
 import json
 import shutil
 import uuid
 import zipfile
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -115,6 +117,33 @@ LABELS = {"labels": props(show=True, labelDisplayUnits=1.0)}
 Y25, Y24 = mea(S, "2025 销售额"), mea(S, "2024 销售额")
 
 
+def embed(names):
+    """把 CSV 压缩（deflate）+ base64 写进 M 表达式，和 Power BI「输入数据」存数据的办法一样"""
+    rows = []
+    for n in names:
+        c = zlib.compressobj(9, zlib.DEFLATED, -15)
+        b64 = base64.b64encode(c.compress((KIT / "sample-data" / n).read_bytes()) + c.flush()).decode()
+        parts = ",\n".join(f'\t\t\t        "{b64[i:i + 4000]}"' for i in range(0, len(b64), 4000))
+        rows.append(f'\t\t\t    #"{n}" = {{\n{parts}\n\t\t\t    }}')
+    body = ",\n".join(rows)
+    (MODEL / "definition/expressions.tmdl").write_text(f"""/// 示例数据：5 个 CSV 压缩后存在这里，刷新不用联网
+expression 内嵌数据 =
+\t\t\t[
+{body}
+\t\t\t]
+
+/// 按文件名读一个内嵌的示例 CSV
+expression 读取CSV =
+\t\t(文件名 as text) as table =>
+\t\tlet
+\t\t    内容 = Binary.Decompress(Binary.FromText(Text.Combine(Record.Field(内嵌数据, 文件名)), BinaryEncoding.Base64), Compression.Deflate),
+\t\t    表 = Csv.Document(内容, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+\t\t    提升标题 = Table.PromoteHeaders(表, [PromoteAllScalars = true])
+\t\tin
+\t\t    提升标题
+""", encoding="utf-8")
+
+
 def model():
     shutil.rmtree(MODEL, ignore_errors=True)
     shutil.copytree(BASE / "Coffee.SemanticModel", MODEL, ignore=shutil.ignore_patterns(".pbi"))
@@ -123,7 +152,7 @@ def model():
     assert s.count(anchor) == 1
     f.write_text(s.replace(anchor, "\t/// 2025 年比 2024 年多卖了多少（元）\n"
                            "\tmeasure 增长额 = [2025 销售额] - [2024 销售额]\n\t\tformatString: #,##0\n\n" + anchor), encoding="utf-8")
-
+    embed(["销售明细.csv", "门店.csv", "产品.csv", "目标.csv", "产品图片.csv"])
 
     f = MODEL / "definition/tables/产品.tmdl"
     s = f.read_text(encoding="utf-8")
